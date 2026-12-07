@@ -623,7 +623,7 @@
     .kas-card-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.4px; color: var(--text-muted); }
     .kas-card-amount { font-weight: 800; font-size: var(--fs-lg); color: var(--text); font-family: var(--font-num); font-variant-numeric: tabular-nums; line-height: 1.2; }
     .kas-card-count { font-weight: 500; font-size: var(--fs-sm); color: var(--text-muted); margin-left: 6px; }
-    .home-budget-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); display: none; }
+    .home-budget-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); display: none; margin-bottom: 16px; } /* v1.5.x: jeda bawah seragam */
     @media (hover: hover) {
       .kas-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(200,155,60,0.22); }
     }
@@ -1797,7 +1797,7 @@
     .hero-chip { font-size: var(--fs-xs); padding: 5px 10px; }
 
     /* ALUR DANA: 3 kartu status jadi langkah bernomor yang menjelaskan prosesnya */
-    .flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 2px 8px; }
+    .flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 6px; } /* v1.5.x: rata-tepi + unit rapat */
     .flow-title { font-size: var(--fs-md); font-weight: 800; color: var(--text); }
     .flow-hint { font-size: var(--fs-xs); color: var(--text-muted); }
     .status-row { gap: 8px; }
@@ -1846,12 +1846,12 @@
     #app:has(#viewHome.active) .fab-btn { display: none; }
 
     .banner-container:empty { display: none; }
-    .home-section { margin-top: 20px; }
+    .home-section { margin-top: 16px; } /* v1.5.x: seragamkan ritme vertikal */
     .kas-card-icon { color: #FFFFFF; }
     .section-link { padding: 8px 10px; min-height: 36px; border-radius: var(--r-sm); }
     @media (hover: hover) { .section-link:hover { background: var(--primary-light); } }
     .qnote-act { min-width: 34px; height: 34px; }
-    .trx-card { padding: 14px; }
+    .trx-card { padding: 14px 16px; } /* v1.5.x: sepadan kartu lain */
 
     /* BOTTOM NAV: indikator pil pada tab aktif + latar kaca */
     .bottom-nav {

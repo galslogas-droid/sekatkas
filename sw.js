@@ -1,9 +1,8 @@
 // Service Worker Offline Cache kangge Sekat Kas Kopontren
-// Versi cache sekatkas-v8 (di-bump: v1.3 — back-navigation Android: tombol
-// kembali/swipe balik ke halaman sebelumnya, bukan keluar aplikasi; modal &
-// menu FAB dapat entri history otomatis; state kosong Laporan + petunjuk
-// "Lihat Semua Catatan".)
-const CACHE_NAME = 'sekatkas-v8';
+// Versi cache sekatkas-v11 (di-bump: v1.5.0-UI — redesign struktural V0 +
+// ikon/logo baru PWA. Cache ikon cache-first, maka wajib bump amrih HP
+// nganggo ikon anyar, dudu sing tuwa.)
+const CACHE_NAME = 'sekatkas-v11';
 const ASSETS = [
   './',
   './index.html',
