@@ -41,6 +41,10 @@
       --status-setor-bg: #D1FAE5;
       --status-setor-text: #065F46;
       
+      /* v1.4.x: warna chip "Belum Dilapor" (union belum cair + siap setor) */
+      --scope-bl: #7C3AED;
+      --scope-bl-text: #6D28D9;
+      
       /* Semantic Colors */
       --danger: #EF4444;
       --danger-bg: #FEE2E2;
@@ -106,6 +110,9 @@
       --status-setor: #34D399;
       --status-setor-bg: #064E3B;
       --status-setor-text: #A7F3D0;
+      
+      --scope-bl: #A78BFA;
+      --scope-bl-text: #C4B5FD;
       
       --danger: #F87171;
       --danger-bg: #450A0A;
@@ -1729,6 +1736,9 @@
 
         <div class="hero-amount" id="heroSaldoAmount">Rp 0</div>
 
+        <!-- v1.4.0: kas tunai (dompet fisik) — tidak ikut dalam saldo di atas -->
+        <div id="heroKasRow" style="margin-top:6px;font-size:0.72rem;color:var(--text-muted);line-height:1.35;"></div>
+
         <div class="hero-badges-row">
           <div class="hero-chip" id="heroTrendChip">
             <span>↑</span>
@@ -1769,6 +1779,21 @@
           <div class="status-mini-value" id="valSudahSetor">Rp 0</div>
           <div class="status-mini-count" id="cntSudahSetor">0 trx</div>
         </div>
+      </div>
+
+      <!-- v1.4.0: KARTU KAS TUNAI — uang fisik di dompet (rekening virtual) -->
+      <div id="kasTunaiCard" onclick="skGoToRekeningFilter('Kas Tunai')"
+           style="display:flex;align-items:center;gap:12px;background:var(--bg-card);border:1px dashed var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:18px;cursor:pointer;">
+        <div style="width:42px;height:42px;border-radius:10px;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">💵</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.4px;">KAS TUNAI &middot; Fisik di Tangan Anda (Dompet)</div>
+          <div style="font-weight:800;font-size:1.05rem;color:var(--text)"><span id="valKasTunai">Rp 0</span>
+            <span id="cntKasTunai" style="font-weight:500;font-size:0.7rem;color:var(--text-muted)">0 transaksi siap diserahkan</span>
+          </div>
+        </div>
+        <button class="banner-btn" onclick="event.stopPropagation(); skKonfirmasiSerahKas()" title="Serahkan kas tunai fisik ke Kasir/Admin Kopontren">
+          Serahkan
+        </button>
       </div>
 
       <!-- AKSI CEPAT (2 TOMBOL BESAR) -->
@@ -1895,6 +1920,12 @@
         <button class="tab-pill" data-status="sudah_setor" onclick="skSetStatusFilter('sudah_setor')">Disetor</button>
       </div>
 
+      <!-- v1.4.0: FILTER REKENING (dompet fisik) -->
+      <div class="tab-pills" id="riwayatRekeningTabs" style="margin-top:8px;">
+        <button class="tab-pill active" data-rek="" onclick="skSetRekeningFilter('')">Semua Rekening</button>
+        <button class="tab-pill" data-rek="Kas Tunai" onclick="skSetRekeningFilter('Kas Tunai')">Kas Tunai (Dompet)</button>
+      </div>
+
       <!-- CEK TRANSAKSI DUPLIKAT -->
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="btn btn-secondary" style="flex:1;" onclick="skCariDuplikat()">
@@ -1925,6 +1956,18 @@
           <option value="7hari">7 Hari Terakhir</option>
           <option value="semua">Semua Catatan</option>
         </select>
+      </div>
+
+      <!-- v1.4.x: FILTER STATUS (workflow: mana yang belum dilaporkan ke kasir) -->
+      <div style="margin:12px 0 0;">
+        <div class="form-label" style="margin-bottom:6px;">Filter Status — lihat mana yang belum dilaporkan ke kasir</div>
+        <div id="lapStatusChips" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="filter-chip active" data-lapstatus="semua" onclick="skSetLaporanStatusFilter('semua')">Semua Status</button>
+          <button class="filter-chip" data-lapstatus="belum_lapor" onclick="skSetLaporanStatusFilter('belum_lapor')">Belum Dilapor</button>
+          <button class="filter-chip" data-lapstatus="belum" onclick="skSetLaporanStatusFilter('belum')">Belum Cair</button>
+          <button class="filter-chip" data-lapstatus="cair" onclick="skSetLaporanStatusFilter('cair')">Siap Disetor</button>
+          <button class="filter-chip" data-lapstatus="setor" onclick="skSetLaporanStatusFilter('setor')">Sudah Setor</button>
+        </div>
       </div>
 
       <!-- RINGKASAN STATUS DANA -->
@@ -2021,13 +2064,28 @@
       <!-- SETOR MASSAL SECTION -->
       <div style="margin-top:24px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
         <div class="section-title" style="margin-bottom:4px;color:var(--status-setor-text);">
-          Setor Dana ke Admin Kopontren
+          Setor Dana Bank ke Admin Kopontren
         </div>
         <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;">
-          Setorkan semua transaksi yang berstatus "Siap Disetor" ke admin Kopontren. Otomatis dibuatkan Berita Acara resmi dengan tanda tangan digital SHA-256.
+          Setorkan semua transaksi bank yang berstatus "Siap Disetor". Otomatis dibuatkan Berita Acara resmi dengan tanda tangan digital SHA-256.
+          <strong>Kas Tunai tidak termasuk</strong> — gunakan bagian di bawahnya.
         </p>
         <button class="btn btn-setor" onclick="skKonfirmasiSetorMassal()">
-          Setor Semua yang Siap Disetor (<span id="setorMassalNominal">Rp 0</span>)
+          Setor Semua Dana Bank (<span id="setorMassalNominal">Rp 0</span>)
+        </button>
+      </div>
+
+      <!-- SERAH KAS TUNAI SECTION (v1.4.0) -->
+      <div style="margin-top:16px;padding:16px;background:var(--gold-light);border:1px dashed var(--gold);border-radius:var(--r-lg);">
+        <div class="section-title" style="margin-bottom:4px;color:var(--gold-dark);">
+          Serahkan Kas Tunai (Fisik) ke Kasir/Admin
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;">
+          Khusus uang <strong>fisik</strong> di dompet (rekening virtual "Kas Tunai"). Setelah diserahkan, status berubah menjadi "Aman di Admin"
+          dan dibuatkan <strong>Berita Acara Serah Tunai</strong> yang bisa langsung di-share ke WhatsApp Kasir.
+        </p>
+        <button class="btn btn-setor" onclick="skKonfirmasiSerahKas()">
+          Serahkan Kas Tunai (<span id="serahKasNominal">Rp 0</span>)
         </button>
       </div>
     </section>
@@ -2893,7 +2951,7 @@
       <div class="modal-title-row">
         <div>
           <div class="modal-title">Kelola Rekening Bank</div>
-          <div class="modal-subtitle">Daftar bank &amp; dompet digital</div>
+          <div class="modal-subtitle">Daftar bank, dompet digital &amp; Kas Tunai (dompet fisik)</div>
         </div>
         <button class="modal-close-btn" onclick="skTutupModal('rekeningModal')" aria-label="Tutup">✕</button>
       </div>
@@ -3037,6 +3095,18 @@
         <button class="modal-close-btn" onclick="skTutupModal('waModal')" aria-label="Tutup">✕</button>
       </div>
 
+      <!-- v1.4.0: filter lingkup laporan WA (hanya tampil utk alur rekap laporan) -->
+      <div id="waLapScopeRow" style="display:none;flex-direction:column;gap:6px;margin-bottom:14px;">
+        <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);letter-spacing:0.05em;">PILIH LINGKUP LAPORAN (daftar mutasi di bawah ikut menyesuaikan — "Belum Dilapor" = belum Aman di Admin):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" id="waScope_belum_lapor" onclick="skPilihScopeLaporan('belum_lapor')" style="flex:1;min-width:84px;padding:9px 8px;background:transparent;border:1.5px solid var(--scope-bl);border-radius:8px;color:var(--scope-bl-text);font-weight:700;font-size:0.76rem;">Belum Dilapor</button>
+          <button type="button" id="waScope_lengkap" onclick="skPilihScopeLaporan('lengkap')" style="flex:1;min-width:84px;padding:9px 8px;background:var(--primary);border:1.5px solid var(--primary);border-radius:8px;color:#fff;font-weight:700;font-size:0.76rem;">Lengkap</button>
+          <button type="button" id="waScope_belum" onclick="skPilihScopeLaporan('belum')" style="flex:1;min-width:84px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-belum);border-radius:8px;color:var(--status-belum-text);font-weight:700;font-size:0.76rem;">Belum Cair</button>
+          <button type="button" id="waScope_cair" onclick="skPilihScopeLaporan('cair')" style="flex:1;min-width:84px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-cair);border-radius:8px;color:var(--status-cair-text);font-weight:700;font-size:0.76rem;">Siap Disetor</button>
+          <button type="button" id="waScope_setor" onclick="skPilihScopeLaporan('setor')" style="flex:1;min-width:84px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-setor);border-radius:8px;color:var(--status-setor-text);font-weight:700;font-size:0.76rem;">Sudah Setor</button>
+        </div>
+      </div>
+
       <div class="wa-picker-grid">
         <div class="wa-picker-btn" onclick="skKirimViaWA('biasa')">
           <div class="wa-icon biasa">
@@ -3068,6 +3138,12 @@
           </div>
         </div>
       </div>
+
+      <!-- v1.4.0: arsip bukti serah terima FISIS (hanya muncul di alur Serah Kas Tunai) -->
+      <button id="waDlSerahKasBtn" style="display:none;width:100%;margin-top:14px;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;color:var(--gold-dark);font-weight:700;font-size:0.85rem;flex-direction:column;gap:2px;" onclick="skUnduhBeritaAcaraSerahKas()">
+        ⬇ Simpan Berita Acara sebagai File .txt
+        <small style="color:var(--text-muted);font-weight:400;">berita-acara-serah-kas.txt — arsip bukti serah terima fisik</small>
+      </button>
     </div>
   </div>
 
@@ -3157,7 +3233,7 @@
     const QUICK_NOTES_KEY   = 'sekatkas_quick_notes';// F2: catatan cepat [ {id,text,ts,done} ]
     const KURS_KEY_PREFIX   = 'sekatkas_kurs_';       // F8: kurs terakhir per mata uang
     const KURS_DEFAULT_MAP  = { IDR: 1, USD: 15600, SGD: 11600, MYR: 3350, SAR: 4150 }; // F8
-    const APP_VERSION       = '1.3.0';
+    const APP_VERSION       = '1.4.0';
 
     // State Variables
     let _records = [];
@@ -3169,6 +3245,7 @@
     let _riwayatPeriod = 'semua';
     let _riwayatStatus = 'all';
     let _riwayatSearch = '';
+    let _riwayatRekening = ''; // v1.4.0: filter rekening utk kartu Kas Tunai
     let _currentDetailId = null;
     let _waPendingMsg = '';
     let _cfmCallback = null;
@@ -3185,6 +3262,12 @@
     // v7: kategori internal fitur — selalu di-push ulang oleh skGetCategories() sehingga tidak boleh dihapus
     // (fitur Transfer Antar Rekening & Tagihan Berulang bergantung pada kategori ini)
     const INTERNAL_CATS = ['Transfer Masuk', 'Transfer Keluar', 'Tagihan Berulang', 'Pelunasan Hutang', 'Penyesuaian Rekonsiliasi', 'Pinjam Sementara'];
+    // v1.4.0: rekening VIRTUAL "Kas Tunai" — uang fisik (cash) dari pembeli
+    // yang dititip di dompet developer (pengelola sementara) hingga diserahkan
+    // ke Kasir/Admin Kopontren. Bukan bank: saldonya DIELIMINASI dari hero
+    // "Dana di Rekening Anda" dan dari Setor Massal bank; penyerahannya pakai
+    // tombol khusus "Serahkan Kas Tunai" (status sudah_setor + berita acara).
+    const KAS_TUNAI_REKENING = 'Kas Tunai';
     const DEFAULT_REKENING = [
       // Bank BUMN
       'BRI',
@@ -3247,7 +3330,10 @@
       'Flip',
 
       // Lainnya
-      'Lainnya'
+      'Lainnya',
+
+      // v1.4.0: rekening virtual — dompet fisik
+      'Kas Tunai'
     ];
 
     // =========================================================================
@@ -3318,12 +3404,21 @@
     }
 
     function skGetRekeningList() {
+      let list;
       try {
         const saved = JSON.parse(localStorage.getItem(REK_KEY) || '[]');
-        return Array.isArray(saved) && saved.length ? saved : [...DEFAULT_REKENING];
+        list = Array.isArray(saved) && saved.length ? saved : [...DEFAULT_REKENING];
       } catch (e) {
-        return [...DEFAULT_REKENING];
+        list = [...DEFAULT_REKENING];
       }
+      // v1.4.0: "Kas Tunai" (rekening virtual) wajib selalu tersedia —
+      // device lama (daftar rekening sebelum v1.4.0) otomatis ditambah
+      // dan dipersist agar dompet fisik bisa dicatat & dilacak.
+      if (!list.includes(KAS_TUNAI_REKENING)) {
+        list.push(KAS_TUNAI_REKENING);
+        skSaveRekeningList(list);
+      }
+      return list;
     }
 
     function skSaveRekeningList(list) {
@@ -3420,6 +3515,13 @@
       const keluarSetor = data.filter(r => r.jenis === 'keluar' && r.status === 'sudah_setor' && r.isKopontren);
       const totalSetor = masukSetor.reduce((s, r) => s + (r.jumlah || 0), 0) - keluarSetor.reduce((s, r) => s + (r.jumlah || 0), 0);
 
+      // v1.4.0: KAS TUNAI (rekening virtual — dompet fisik, hanya dana Kopontren).
+      // Net per-status agar bisa dikecualikan dari hero bank & setor massal.
+      const kasCair = data.filter(r => r.rekening === KAS_TUNAI_REKENING && r.status === 'sudah_cair' && r.isKopontren);
+      const totalCairKas = kasCair.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
+      const kasSemua = data.filter(r => r.rekening === KAS_TUNAI_REKENING && r.isKopontren);
+      const totalKasTunai = kasSemua.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
+
       // Saldo Pribadi
       const masukPribadi = data.filter(r => r.jenis === 'masuk' && !r.isKopontren);
       const keluarPribadi = data.filter(r => r.jenis === 'keluar' && !r.isKopontren);
@@ -3446,7 +3548,13 @@
         totalKopontren: totalBelum + totalCair + totalSetor,
         totalPribadi,
         totalSemua: totalCair + totalPribadi,
-        masukBulanIni
+        masukBulanIni,
+        // v1.4.0: kas tunai (dompet fisik) — berdiri sendiri, tidak ikut
+        // di hero "Dana di Rekening Anda" / "Total Fisik Rekening"
+        totalCairKas,
+        cntCairKas: kasCair.length,
+        totalKasTunai,
+        cntKasTunai: kasSemua.length
       };
     }
 
@@ -3461,8 +3569,10 @@
 
       let targetSaldo = b.totalCair;
       if (_currentHeroType === 'kopontren') {
-        targetSaldo = b.totalCair;
-        elSubtag.textContent = 'Kopontren Al Ittihad (Siap Disetor)';
+        // v1.4.0: Kas Tunai (dompet fisik) TIDAK ada di rekening bank —
+        // dikecualikan dari angka hero, tampil di baris terpisah di bawahnya.
+        targetSaldo = b.totalCair - (b.totalCairKas || 0);
+        elSubtag.textContent = 'Kopontren Al Ittihad (Siap Disetor — tanpa Kas Tunai)';
       } else if (_currentHeroType === 'pribadi') {
         targetSaldo = b.totalPribadi;
         elSubtag.textContent = 'Saldo Pribadi Developer';
@@ -3482,6 +3592,17 @@
 
       document.getElementById('valSudahSetor').textContent = skFormatRupiah(b.totalSetor);
       document.getElementById('cntSudahSetor').textContent = `${b.cntSetor} transaksi`;
+
+      // v1.4.0: KAS TUNAI — baris terpisah di hero + kartu dompet
+      const kasSiap = b.totalCairKas || 0;
+      const kasRow = document.getElementById('heroKasRow');
+      if (kasRow) {
+        kasRow.textContent = kasSiap > 0
+          ? 'Kas tunai (di dompet): ' + skFormatRupiah(kasSiap) + ' · ' + b.cntCairKas + ' transaksi — tidak termasuk saldo rekening di atas'
+          : 'Kas tunai (di dompet): kosong — catat uang cash dari pembeli dengan rekening "Kas Tunai"';
+      }
+      document.getElementById('valKasTunai').textContent = skFormatRupiah(kasSiap);
+      document.getElementById('cntKasTunai').textContent = `${b.cntCairKas || 0} transaksi siap diserahkan`;
 
       // Hero chips
       document.getElementById('heroTrendText').textContent = `${skFormatRupiah(b.masukBulanIni)} bulan ini`;
@@ -3549,7 +3670,9 @@
       }
 
       // Banner 2: Transaksi Pribadi > 5% saldo
-      if (balances.totalCair > 0 && balances.totalPribadi > (balances.totalCair * 0.05)) {
+      // v1.4.0: perbandingan memakai saldo bank saja (kas tunai di dompet dikecualikan)
+      const cairBank = balances.totalCair - (balances.totalCairKas || 0);
+      if (cairBank > 0 && balances.totalPribadi > (cairBank * 0.05)) {
         html += `
           <div class="cond-banner danger">
             <div>
@@ -3625,6 +3748,11 @@
         data = data.filter(r => r.status === _riwayatStatus);
       }
 
+      // v1.4.0: Filter Rekening (dipakai kartu Kas Tunai di Beranda)
+      if (_riwayatRekening) {
+        data = data.filter(r => r.rekening === _riwayatRekening);
+      }
+
       // Filter Periode
       const todayStr = skGetTodayStr();
       if (_riwayatPeriod === 'hari_ini') {
@@ -3687,10 +3815,12 @@
       _riwayatSearch = '';
       _riwayatStatus = 'all';
       _riwayatPeriod = 'semua';
+      _riwayatRekening = ''; // v1.4.0
       const s = document.getElementById('riwayatSearchInput');
       if (s) s.value = '';
       document.querySelectorAll('#riwayatStatusTabs .tab-pill').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
       document.querySelectorAll('#riwayatPeriodFilters .filter-chip').forEach(b => b.classList.toggle('active', b.dataset.period === 'semua'));
+      document.querySelectorAll('#riwayatRekeningTabs .tab-pill').forEach(b => b.classList.toggle('active', (b.dataset.rek || '') === '')); // v1.4.0
       const cda = document.getElementById('customDateRangeArea');
       if (cda) cda.style.display = 'none';
       skRenderRiwayat();
@@ -3907,6 +4037,9 @@
       const id = skGenId();
       const hash = await skGenerateRecordHash(id, tanggal, jumlah, jenis, nowTs);
 
+      // v1.4.0: KAS TUNAI (rekening virtual) — uang fisik SUDAH di tangan,
+      // maka langsung berstatus "sudah_cair" (tunggulah penyerahan ke admin)
+      const statusAwal = (rekening === KAS_TUNAI_REKENING) ? 'sudah_cair' : 'belum_cair';
       const newRecord = {
         id,
         tanggal,
@@ -3919,8 +4052,8 @@
         rekening,
         isKopontren,
         isHutang: isHutang,
-        status: 'belum_cair',
-        tanggalCair: null,
+        status: statusAwal,
+        tanggalCair: statusAwal === 'sudah_cair' ? nowTs : null,
         tanggalSetor: null,
         hashBeritaAcara: null,
         // F8: metadata mata uang (jumlah disimpan dalam Rupiah)
@@ -4228,11 +4361,13 @@
       if (!skRoleCan('edit')) { skShowToast('Hanya Admin yang dapat melakukan setor massal.', 'warning'); return; }
       if (skIsReadOnly()) { skShowToast('Mode audit aktif: modifikasi data dinonaktifkan.', 'warning'); return; }
       skHaptic(15);
-      const data = skLoadData().filter(r => !r.deleted && r.isKopontren && r.status === 'sudah_cair');
+      // v1.4.0: KAS TUNAI (dompet fisik) DIKECUALIKAN — uang cash belum
+      // diserahkan fisiknya ke admin; untuk itu ada skKonfirmasiSerahKas().
+      const data = skLoadData().filter(r => !r.deleted && r.isKopontren && r.status === 'sudah_cair' && r.rekening !== KAS_TUNAI_REKENING);
       const total = data.reduce((s, r) => s + (r.jumlah || 0), 0);
 
       if (!data.length || total <= 0) {
-        skShowToast('Tidak ada transaksi dengan status "Siap Disetor"', 'info');
+        skShowToast('Tidak ada transaksi bank "Siap Disetor" (kas tunai lewat tombol "Serahkan Kas Tunai")', 'info');
         return;
       }
 
@@ -4281,6 +4416,8 @@
 
           // Buka modal share berita acara WA
           _waPendingMsg = baText;
+          skToggleWaDlBtn(false); // tombol unduh .txt khusus alur serah kas tunai
+          { const _sr = document.getElementById('waLapScopeRow'); if (_sr) _sr.style.display = 'none'; }
           document.getElementById('waModal').classList.add('show');
         }
       });
@@ -4318,9 +4455,148 @@
     }
 
     // =========================================================================
+    // v1.4.0: KAS TUNAI — SERAH TUNAI KE ADMIN
+    // Alur identik setor massal (status sudah_cair → sudah_setor + berita
+    // acara + WA), tapi KHUSUS record rekening "Kas Tunai" karena yang
+    // diserahkan adalah UANG FIKS dari dompet, bukan mutasi bank.
+    // =========================================================================
+    function skKonfirmasiSerahKas() {
+      if (!skRoleCan('edit')) { skShowToast('Hanya Admin yang dapat menyerahkan kas tunai.', 'warning'); return; }
+      if (skIsReadOnly()) { skShowToast('Mode audit aktif: modifikasi data dinonaktifkan.', 'warning'); return; }
+      skHaptic(15);
+      const data = skLoadData().filter(r => !r.deleted && r.isKopontren && r.status === 'sudah_cair' && r.rekening === KAS_TUNAI_REKENING);
+      const total = data.reduce((s, r) => s + (r.jumlah || 0), 0);
+
+      if (!data.length || total <= 0) {
+        skShowToast('Belum ada kas tunai "Siap Diserahkan" (catat uang cash dengan rekening "Kas Tunai")', 'info');
+        return;
+      }
+
+      skTanyaKonfirmasi({
+        title: 'Serahkan Kas Tunai ke Admin?',
+        desc: `Total ${skFormatRupiah(total)} uang fisik dari ${data.length} transaksi Kas Tunai akan diubah statusnya menjadi "Sudah Setor (Aman di Admin)". Pastikan uang fisiknya sudah diserahkan ke Kasir/Admin Kopontren. Berita acara serah tunai akan dibuat otomatis.`,
+        yesLabel: 'SERAH KAS SEKARANG',
+        danger: false,
+        cb: async () => {
+          const allData = skLoadData();
+          const nowTs = Date.now();
+          const updatedItems = [];
+
+          for (const item of data) {
+            const idx = allData.findIndex(r => r.id === item.id);
+            if (idx >= 0) {
+              allData[idx].status = 'sudah_setor';
+              allData[idx].tanggalSetor = nowTs;
+              allData[idx].updatedAt = nowTs;
+              allData[idx].hash = await skGenerateRecordHash(item.id, allData[idx].tanggal, allData[idx].jumlah, allData[idx].jenis, nowTs);
+              updatedItems.push(allData[idx]);
+            }
+          }
+
+          const baText = await skBuildBeritaAcaraSerahKas(data, total, nowTs);
+          skSaveData(allData, { action: 'serah_kas', id: 'KAS-' + nowTs, before: null, after: { count: data.length, total } });
+
+          // Sinkronkan LANGSUNG semua (await agar statusnya diketahui)
+          let syncedCount = 0;
+          for (const r of updatedItems) {
+            const res = await skSyncPushOrQueue(r);
+            if (res && res.ok) syncedCount++;
+          }
+
+          skShowToast(`Kas tunai ${skFormatRupiah(total)} diserahkan ke admin Kopontren!`, 'success');
+          if (skIsSyncEnabled()) {
+            if (syncedCount === updatedItems.length) skShowToast(`${updatedItems.length} transaksi tersinkron ke Google Sheets`, 'success');
+            else skShowToast(`${syncedCount}/${updatedItems.length} transaksi masuk antrian, akan disinkronkan otomatis saat online`, 'warning');
+          } else {
+            skShowToast('Aktifkan sinkronisasi di Pengaturan untuk mengirim data ke Google Sheets', 'info');
+          }
+          skRenderHome();
+          skRenderLaporan();
+          skRenderRiwayat();
+
+          // Buka modal share berita acara WA (bukti serah terima fisik)
+          _waPendingMsg = baText;
+          skToggleWaDlBtn(true); // tampilkan tombol unduh berita-acara-serah-kas.txt
+          { const _sr2 = document.getElementById('waLapScopeRow'); if (_sr2) _sr2.style.display = 'none'; }
+          document.getElementById('waModal').classList.add('show');
+        }
+      });
+    }
+
+    async function skBuildBeritaAcaraSerahKas(items, total, ts) {
+      const dateStr = new Date(ts).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      const isoStr = new Date(ts).toISOString();
+
+      let msg = `*BERITA ACARA SERAH TUNAI KOPONTREN*\n`;
+      msg += `Al Ittihad - ${dateStr} WIB\n`;
+      msg += `==============================\n\n`;
+      msg += `*Yang menyerahkan:*\nDeveloper (Pengelola Sementara)\n(Uang tunai fisik dari rekening virtual "Kas Tunai")\n\n`;
+      msg += `*Yang menerima:*\nKasir/Admin Kopontren Al Ittihad\n\n`;
+      msg += `*Jumlah uang tunai (fisik):*\n${skFormatRupiah(total)}\n(${skTerbilang(total)} rupiah)\n\n`;
+      msg += `*Rincian transaksi kas tunai:*\n`;
+
+      items.forEach((item, i) => {
+        msg += `- ${i + 1}. ${item.sumberTujuan ? String(item.sumberTujuan) : '-'}: ${skFormatRupiah(item.jumlah)} [ID: ${item.id}]\n`;
+      });
+
+      msg += `*Pernyataan:*\nDengan berita acara ini, pihak yang menyerahkan menyerahkan seluruh uang tunai fisik di atas kepada pihak yang menerima, dan dana tersebut dinyatakan "AMAN DI ADMIN".\n\n`;
+
+      const hashData = `serah-kas|${total}|${items.length}|${isoStr}`;
+      const hashBA = await skSha256(hashData);
+
+      msg += `==============================\n`;
+      msg += `Tanda tangan digital:\n`;
+      msg += `Hash: ${hashBA}\n`;
+      msg += `Waktu: ${isoStr}\n`;
+      msg += `==============================\n\n`;
+      msg += `_Berita acara serah tunai dibuat otomatis oleh Sekat Kas Kopontren. Hash dapat diverifikasi dengan tools online SHA-256._`;
+
+      return msg;
+    }
+
+    // v1.4.0: unduh berita acara serah tunai sebagai file .txt (bukti arsip fisik)
+    function skUnduhBeritaAcaraSerahKas() {
+      const text = _waPendingMsg || '';
+      if (!text || text.indexOf('SERAH TUNAI') < 0) {
+        skShowToast('Belum ada berita acara serah tunai untuk diunduh. Gunakan alur "Serahkan Kas Tunai" terlebih dahulu.', 'info');
+        return;
+      }
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+      try {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'berita-acara-serah-kas-' + stamp + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+        skShowToast('Berita acara tersimpan sebagai berita-acara-serah-kas-' + stamp + '.txt', 'success');
+      } catch (e) {
+        skShowToast('Perangkat ini tidak mendukung unduh file langsung — gunakan "Salin Teks ke Clipboard" di atas untuk arsip manual.', 'warning');
+      }
+    }
+
+    // tampilkan/sembunyikan tombol unduh .txt (hanya untuk alur serah kas tunai)
+    function skToggleWaDlBtn(show) {
+      const b = document.getElementById('waDlSerahKasBtn');
+      if (b) b.style.display = show ? 'flex' : 'none';
+    }
+
+    // =========================================================================
     // 9. LAPORAN & WA PICKER (PLAIN ASCII AMAN 100%)
     // =========================================================================
-    function skBuildRekapLaporan() {
+    // v1.4.x: laporan WA berbentuk MUTASI HARIAN (kronologis per tanggal,
+    // seperti rekening koran). scope: 'lengkap' | 'belum_lapor' | 'belum' |
+    // 'cair' | 'setor' memfilter daftar mutasi; 'belum_lapor' = semua yang
+    // belum "Aman di Admin" (workflow setor kasir satu-klik). Tata letak
+    // selalu kronologis. Nominal negatif diformat "-Rp xx" (bukan "Rp -xx").
+    function skBuildRekapLaporan(scope) {
+      scope = scope || 'lengkap';
       const data = skLoadData().filter(r => !r.deleted && r.isKopontren);
       const period = document.getElementById('laporanPeriodSelect').value;
       const todayStr = skGetTodayStr();
@@ -4350,62 +4626,86 @@
       const cair = filtered.filter(r => r.status === 'sudah_cair');
       const setor = filtered.filter(r => r.status === 'sudah_setor');
 
-      const totBelum = belum.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
-      const totCair = cair.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
-      const totSetor = setor.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
+      // v1.4.0: pisahkan KAS TUNAI (uang fisik di dompet) dari bank
+      const kasCairRec = cair.filter(r => r.rekening === KAS_TUNAI_REKENING);
+      const kasRec = filtered.filter(r => r.rekening === KAS_TUNAI_REKENING);
 
-      // Grouping Kategori Masuk
-      const catMasukMap = {};
-      let totalMasuk = 0;
-      filtered.filter(r => r.jenis === 'masuk').forEach(r => {
-        catMasukMap[r.kategori] = (catMasukMap[r.kategori] || { sum: 0, count: 0 });
-        catMasukMap[r.kategori].sum += r.jumlah;
-        catMasukMap[r.kategori].count += 1;
-        totalMasuk += r.jumlah;
-      });
+      const sumNet = rs => rs.reduce((s, r) => s + (r.jenis === 'masuk' ? r.jumlah : -r.jumlah), 0);
+      const totBelum = sumNet(belum);
+      const totCair = sumNet(cair);
+      const totSetor = sumNet(setor);
+      const totKas = sumNet(kasRec);
+      const totKasCair = sumNet(kasCairRec);
+      const totBankCair = totCair - totKasCair;
 
-      // Grouping Kategori Keluar
-      const catKeluarMap = {};
-      let totalKeluar = 0;
-      filtered.filter(r => r.jenis === 'keluar').forEach(r => {
-        catKeluarMap[r.kategori] = (catKeluarMap[r.kategori] || { sum: 0, count: 0 });
-        catKeluarMap[r.kategori].sum += r.jumlah;
-        catKeluarMap[r.kategori].count += 1;
-        totalKeluar += r.jumlah;
-      });
+      // Nominal negatif: "-Rp 53.000" (bukan "Rp -53.000")
+      const skFmtSaldo = n => (n < 0
+        ? '-Rp ' + Math.abs(Math.round(n)).toLocaleString('id-ID')
+        : skFormatRupiah(n));
+
+      // Label status tiap baris mutasi (di dalam [kurung siku])
+      const skLapTag = r => {
+        if (r.status === 'belum_cair') return '[Belum Cair]';
+        if (r.status === 'sudah_setor') return '[Aman di Admin]';
+        return r.rekening === KAS_TUNAI_REKENING ? '[Kas Tunai]' : '[Di Bank]';
+      };
+      const skLapDesc = r => {
+        const k = (r.keterangan || '').trim();
+        if (k && k.indexOf('Transfer antar rekening') !== 0) return k;
+        return (r.sumberTujuan || '').trim() || k || (r.kategori || '').trim() || 'Transaksi';
+      };
+
+      // Filter daftar mutasi sesuai lingkup (default: semua)
+      let items = filtered;
+      // 'belum_lapor' = semua yang BELUM dilaporkan ke kasir (status bukan
+      // "Aman di Admin" / sudah_setor) — workflow setor kasir satu-klik
+      if (scope === 'belum_lapor') items = filtered.filter(r => r.status !== 'sudah_setor');
+      else if (scope === 'belum') items = belum;
+      else if (scope === 'cair') items = cair;
+      else if (scope === 'setor') items = setor;
+
+      // Urut kronologis: tanggal dulu (awal → akhir), lalu jam
+      const sortRecs = rs => rs.slice().sort((a, b) =>
+        ((a.tanggal || '') + '|' + (a.jam || '')).localeCompare((b.tanggal || '') + '|' + (b.jam || '')));
 
       const todayFull = new Date().toLocaleDateString('id-ID', {
         day: 'numeric', month: 'long', year: 'numeric'
       });
       const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
-      let msg = `*LAPORAN REKENING KOPONTREN*\n`;
-      msg += `Al Ittihad - ${todayFull}\n`;
+      let msg = `*MUTASI KAS KOPONTREN AL ITTIHAD*\n`;
+      msg += `Periode: ${periodLabel}\n`;
       msg += `==============================\n\n`;
-      msg += `*PERIODE:* ${periodLabel}\n\n`;
-      msg += `*RINGKASAN STATUS DANA:*\n`;
-      msg += `- Belum Cair:  ${skFormatRupiah(totBelum)} (${belum.length} trx)\n`;
-      msg += `- Sudah Cair:  ${skFormatRupiah(totCair)} (${cair.length} trx)\n`;
-      msg += `- Sudah Setor: ${skFormatRupiah(totSetor)} (${setor.length} trx)\n`;
-      msg += `- TOTAL:       ${skFormatRupiah(totBelum + totCair + totSetor)} (${filtered.length} trx)\n\n`;
 
-      msg += `*DANA MASUK:*\n`;
-      for (const [k, v] of Object.entries(catMasukMap)) {
-        msg += `  - ${k}: ${skFormatRupiah(v.sum)} (${v.count} trx)\n`;
+      // Mutasi harian — kronologis (tanggal awal → akhir)
+      if (!items.length) {
+        msg += (scope === 'belum_lapor')
+          ? `- (Semua transaksi sudah dilaporkan ke kasir)\n\n`
+          : `- (Belum ada transaksi)\n\n`;
+      } else {
+        let curDate = '';
+        sortRecs(items).forEach(r => {
+          const dLabel = String(r.tanggal || '');
+          if (dLabel !== curDate) {
+            curDate = dLabel;
+            const p = dLabel.split('-');
+            const dmy = p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (dLabel || '?');
+            msg += `*${dmy}*\n`;
+          }
+          const kind = r.jenis === 'masuk' ? 'MASUK' : 'KELUAR';
+          msg += `- ${kind}: ${skLapDesc(r)} - ${skFormatRupiah(r.jumlah)} ${skLapTag(r)}\n`;
+        });
+        msg += '\n';
       }
-      msg += `  Total Masuk: ${skFormatRupiah(totalMasuk)}\n\n`;
 
-      msg += `*DANA KELUAR:*\n`;
-      for (const [k, v] of Object.entries(catKeluarMap)) {
-        msg += `  - ${k}: ${skFormatRupiah(v.sum)} (${v.count} trx)\n`;
-      }
-      msg += `  Total Keluar: ${skFormatRupiah(totalKeluar)}\n\n`;
-
+      // Rekap saldo akhir — bank & kas tunai selalu dipisah
       msg += `==============================\n`;
-      msg += `*SALDO DI REKENING ANDA:*\n`;
-      msg += `*${skFormatRupiah(totCair)} (Siap Disetor)*\n\n`;
-      msg += `_Saldo Menunggu Transfer: ${skFormatRupiah(totBelum)}_\n`;
-      msg += `_Sudah disetor ke admin: ${skFormatRupiah(totSetor)}_\n\n`;
+      msg += `*REKAP SALDO AKHIR:*\n`;
+      msg += `- Uang di Bank (Siap Disetor): ${skFmtSaldo(totBankCair)}\n`;
+      msg += `- Uang Kas Tunai (Di Tangan): ${skFmtSaldo(totKasCair)}\n`;
+      msg += `- *TOTAL UANG KOPONTREN: ${skFmtSaldo(totBankCair + totKasCair)}*\n`;
+      msg += `- Menunggu Transfer: ${skFmtSaldo(totBelum)}\n`;
+      msg += `- Aman di Admin: ${skFmtSaldo(totSetor)}\n\n`;
       msg += `_Dibuat: ${todayFull}, ${timeStr} WIB_\n`;
       msg += `_Oleh: Sekat Kas Kopontren v${APP_VERSION}_`;
 
@@ -4415,7 +4715,13 @@
         totCair,
         totSetor,
         trxCount: filtered.length,
-        periodLabel: periodLabel
+        periodLabel: periodLabel,
+        // v1.4.0
+        totKas,
+        totKasCair,
+        kasTrxCount: kasRec.length,
+        totBankCair,
+        scope
       };
     }
 
@@ -4440,25 +4746,67 @@
       hint.style.display = 'block';
     }
 
+    // v1.4.x: filter status di Tab Laporan — "belum dilapor" = selain "Aman
+    // di Admin" (workflow setor kasir tanpa screening manual)
+    let _lapStatusFilter = 'semua';
+    function skSetLaporanStatusFilter(f) {
+      const valid = ['semua', 'belum_lapor', 'belum', 'cair', 'setor'];
+      if (valid.indexOf(f) < 0) f = 'semua';
+      _lapStatusFilter = f;
+      document.querySelectorAll('#lapStatusChips .filter-chip').forEach(b =>
+        b.classList.toggle('active', b.dataset.lapstatus === f));
+      skRenderLaporan();
+    }
+
     function skRenderLaporan() {
-      const rep = skBuildRekapLaporan();
+      const rep = skBuildRekapLaporan(_lapStatusFilter === 'semua' ? 'lengkap' : _lapStatusFilter);
       document.getElementById('lapBelumCair').textContent = skFormatRupiah(rep.totBelum);
       document.getElementById('lapSudahCair').textContent = skFormatRupiah(rep.totCair);
       document.getElementById('lapSudahSetor').textContent = skFormatRupiah(rep.totSetor);
       document.getElementById('laporanAsciiPreview').textContent = rep.text;
 
       const b = skCalcBalances();
-      document.getElementById('setorMassalNominal').textContent = skFormatRupiah(b.totalCair);
+      // v1.4.0: nominal setor massal = dana bank saja (kas tunai di dompet dikecualikan)
+      document.getElementById('setorMassalNominal').textContent = skFormatRupiah((b.totalCair || 0) - (b.totalCairKas || 0));
+      document.getElementById('serahKasNominal').textContent = skFormatRupiah(b.totalCairKas || 0);
       skRenderLaporanKategori();
       skRenderStatistik();
       skRenderLaporanEmptyState(rep);
     }
 
+    // v1.4.x: pilih lingkup laporan WA (belum_lapor/lengkap/belum/cair/setor) —
+    // regenerasi _waPendingMsg sehingga pesan yg dikirim sesuai lingkup.
+    function skPilihScopeLaporan(scope) {
+      const valid = ['belum_lapor', 'lengkap', 'belum', 'cair', 'setor'];
+      if (valid.indexOf(scope) < 0) scope = 'belum_lapor';
+      const rep = skBuildRekapLaporan(scope);
+      _waPendingMsg = rep.text;
+      const colors = {
+        belum_lapor: ['var(--scope-bl)', 'var(--scope-bl-text)'],
+        lengkap: ['var(--primary)', 'var(--primary)'],
+        belum: ['var(--status-belum)', 'var(--status-belum-text)'],
+        cair: ['var(--status-cair)', 'var(--status-cair-text)'],
+        setor: ['var(--status-setor)', 'var(--status-setor-text)']
+      };
+      valid.forEach(s => {
+        const b = document.getElementById('waScope_' + s);
+        if (!b) return;
+        const on = (s === scope);
+        b.style.background = on ? colors[s][0] : 'transparent';
+        b.style.color = on ? '#fff' : colors[s][1];
+      });
+      return rep.text;
+    }
+
     function skBukaWaPicker(type) {
+      const scopeRow = document.getElementById('waLapScopeRow');
       if (type === 'laporan') {
-        const rep = skBuildRekapLaporan();
-        _waPendingMsg = rep.text;
+        if (scopeRow) scopeRow.style.display = 'flex';
+        skPilihScopeLaporan('belum_lapor'); // default = workflow "belum dilaporkan ke kasir"
+      } else {
+        if (scopeRow) scopeRow.style.display = 'none';
       }
+      skToggleWaDlBtn(type === 'serahkas'); // tombol unduh .txt hanya utk alur serah kas
       document.getElementById('waModal').classList.add('show');
     }
 
@@ -4986,6 +5334,31 @@
       document.getElementById('restoreFileInput').click();
     }
 
+    // AUDIT v1.3.1: validasi per-record sebelum restore, agar file "sampah"
+    // (mis. {"records":[1,2,3]}) tidak bisa menimpa data.
+    function skValidasiRestoreRecords(records) {
+      let invalid = 0;
+      for (const r of records) {
+        const ok = r && typeof r === 'object' && !Array.isArray(r)
+          && typeof r.id === 'string' && r.id.length > 0
+          && (r.jenis === 'masuk' || r.jenis === 'keluar')
+          && (r.jumlah === undefined || r.jumlah === null || r.jumlah === ''
+              || (typeof r.jumlah === 'number' && isFinite(r.jumlah) && r.jumlah >= 0));
+        if (!ok) invalid++;
+      }
+      return { valid: invalid === 0, invalid };
+    }
+
+    // AUDIT v1.3.1: kategori hanya dipulihkan bila bentuknya benar
+    // ({masuk:[...], keluar:[...]}). Backup lama (array mentah / tanpa field) tetap aman.
+    function skValidasiRestoreCats(cats) {
+      return !!(cats && typeof cats === 'object' && Array.isArray(cats.masuk) && Array.isArray(cats.keluar));
+    }
+
+    function skValidasiRestoreRekening(list) {
+      return Array.isArray(list) && list.length > 0 && list.every(x => typeof x === 'string' && x.length > 0);
+    }
+
     function skHandleRestoreFile(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -4996,17 +5369,32 @@
           const parsed = JSON.parse(evt.target.result);
           let records = [];
           if (Array.isArray(parsed)) records = parsed;
-          else if (parsed.records && Array.isArray(parsed.records)) records = parsed.records;
+          else if (parsed && parsed.records && Array.isArray(parsed.records)) records = parsed.records;
           else throw new Error('Format file tidak dikenal');
+
+          // AUDIT: tolak file yang mengandung record tidak valid SEBELUM modal konfirmasi.
+          const cek = skValidasiRestoreRecords(records);
+          if (!cek.valid) {
+            skShowToast(`Cadangan ditolak: ${cek.invalid} record tidak valid (wajib: id, jenis masuk/keluar, jumlah wajar). Data Anda tidak berubah.`, 'error');
+            return;
+          }
+
+          const hasCats = skValidasiRestoreCats(parsed.categories);
+          const hasRek = skValidasiRestoreRekening(parsed.rekeningList);
 
           skTanyaKonfirmasi({
             title: `Pulihkan ${records.length} Transaksi?`,
-            desc: 'PERINGATAN: Tindakan ini akan MENGHAPUS SEMUA data transaksi yang ada saat ini dan menggantinya dengan data dari file cadangan. Pastikan Anda sudah membuat backup terbaru. Lanjutkan?',
+            desc: 'PERINGATAN: Tindakan ini akan MENGHAPUS SEMUA data transaksi yang ada saat ini dan menggantinya dengan data dari file cadangan'
+              + (hasCats ? ', termasuk daftar kategori' : '')
+              + (hasRek ? ', termasuk daftar rekening' : '')
+              + '. Pastikan Anda sudah membuat backup terbaru. Lanjutkan?',
             yesLabel: 'YA, TIMPA SEMUA DATA',
             danger: true,
             cb: () => {
               skSaveData(records, { action: 'restore_replace', id: 'RESTORE', before: null, after: { count: records.length } });
-              skShowToast(`Berhasil memulihkan ${records.length} transaksi`, 'success');
+              if (hasCats) skSaveCategories(parsed.categories);
+              if (hasRek) skSaveRekeningList(parsed.rekeningList);
+              skShowToast(`Berhasil memulihkan ${records.length} transaksi` + (hasCats || hasRek ? ' + kategori/rekening' : ''), 'success');
               skRenderHome();
               skRenderRiwayat();
             }
@@ -5173,6 +5561,10 @@
           skBusyButton(btn, true, 'Mencatat & Menyinkronkan...');
           const nowTs = Date.now();
           const id = skGenId();
+          // v1.4.0: hitung rekening pelunasan sekali; jika jatuh ke Kas Tunai
+          // (uang fisik) maka status langsung "sudah_cair", bukan "belum_cair".
+          const rekPelunas = skGetRekeningList().includes('BCA') ? 'BCA' : (skGetRekeningList()[0] || 'BCA');
+          const isKasPelunas = rekPelunas === KAS_TUNAI_REKENING;
           const record = {
             id,
             tanggal: skGetTodayStr(),
@@ -5182,11 +5574,11 @@
             kategori: 'Pelunasan Hutang',
             sumberTujuan: 'Lunasi Pinjaman Internal',
             keterangan: 'Pelunasan otomatis dari banner utang (pinjam sementara)',
-            rekening: skGetRekeningList().includes('BCA') ? 'BCA' : (skGetRekeningList()[0] || 'BCA'),
+            rekening: rekPelunas,
             isKopontren: true,
             isHutang: false,
-            status: 'belum_cair',
-            tanggalCair: null,
+            status: isKasPelunas ? 'sudah_cair' : 'belum_cair',
+            tanggalCair: isKasPelunas ? nowTs : null,
             tanggalSetor: null,
             hashBeritaAcara: null,
             buktiFoto: null,
@@ -5804,7 +6196,9 @@
       container.innerHTML = list.map((r, i) => `
         <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-alt);padding:8px 12px;border-radius:6px;">
           <span>${skEscHtml(r)}</span>
-          ${i >= DEFAULT_REKENING.length ? `<button class="banner-btn" onclick="skHapusRekening(${i})">Hapus</button>` : '<small style="color:var(--text-soft);">Bawaan</small>'}
+          ${i >= DEFAULT_REKENING.length ? `<button class="banner-btn" onclick="skHapusRekening(${i})">Hapus</button>`
+            : r === KAS_TUNAI_REKENING ? '<small style="color:var(--gold-dark);font-weight:600;">Dompet (virtual)</small>'
+            : '<small style="color:var(--text-soft);">Bawaan</small>'}
         </div>
       `).join('');
     }
@@ -5822,6 +6216,11 @@
 
     function skHapusRekening(idx) {
       const list = skGetRekeningList();
+      // v1.4.0: Kas Tunai adalah rekening virtual wajib — tidak boleh dihapus
+      if (list[idx] === KAS_TUNAI_REKENING) {
+        skShowToast('"Kas Tunai" adalah rekening virtual (dompet fisik) dan tidak bisa dihapus.', 'warning');
+        return;
+      }
       list.splice(idx, 1);
       skSaveRekeningList(list);
       skRenderRekeningList();
@@ -5990,6 +6389,20 @@
       skRenderRiwayat();
     }
 
+    // v1.4.0: filter rekening ("Kas Tunai" dari kartu dompet di Beranda)
+    function skSetRekeningFilter(rek) {
+      _riwayatRekening = rek || '';
+      document.querySelectorAll('#riwayatRekeningTabs .tab-pill').forEach(btn => {
+        btn.classList.toggle('active', (btn.dataset.rek || '') === _riwayatRekening);
+      });
+      skRenderRiwayat();
+    }
+
+    function skGoToRekeningFilter(name) {
+      skSwitchNav('riwayat');
+      skSetRekeningFilter(name);
+    }
+
     function skHandleSearch(val) {
       _riwayatSearch = val;
       skRenderRiwayat();
@@ -6095,7 +6508,10 @@
         }
       }
       skTutupModal('confirmModal');
-      if (cb) cb();
+      // AUDIT v1.3.1: callback sinkron SUDAH dieksekusi di atas (const ret = cb()).
+      // Panggilan kedua dihapus — tanpa fix ini setiap aksi konfirmasi (restore,
+      // reset, hapus) menjalankan efek samping 2x: toast duplikat & entri
+      // change-log ganda.
     }
 
     function skKonfirmasiResetAll() {
@@ -6637,7 +7053,11 @@
       const saldoKopontren = bal.totalKopontren || 0;
       // BCA = rekening resmi Kopontren (hanya dana Kopontren).
       // Rekening lain (DANA/OVO/Kas) memegang dana Kopontren + Pribadi.
-      const saldoCek = asal === 'BCA' ? saldoKopontren : saldoKopontren + (bal.totalPribadi || 0);
+      // v1.4.0: KAS TUNAI — sumbernya uang FISIS di dompet, sehingga hanya
+      // yang berstatus "sudah_cair" (siap diserahkan) yang bisa dipindah.
+      const saldoCek = asal === KAS_TUNAI_REKENING
+        ? (bal.totalCairKas || 0)
+        : asal === 'BCA' ? saldoKopontren : saldoKopontren + (bal.totalPribadi || 0);
       if (jumlah > saldoCek) {
         skTanyaKonfirmasi({
           title: 'Saldo Belum Cukup',
@@ -6695,8 +7115,10 @@
           rekening: tujuan,
           isKopontren: true,
           isHutang: false,
-          status: 'belum_cair',
-          tanggalCair: null,
+          // v1.4.0: transfer KEMARI ke Kas Tunai (= tarik tunai) → uang fisik
+          // sudah di tangan → langsung "sudah_cair"
+          status: (tujuan === KAS_TUNAI_REKENING) ? 'sudah_cair' : 'belum_cair',
+          tanggalCair: (tujuan === KAS_TUNAI_REKENING) ? nowTs : null,
           tanggalSetor: null,
           hashBeritaAcara: null,
           buktiFoto: null,
@@ -6938,6 +7360,9 @@
           if (now.getDate() < item.hari) continue; // belum jatuh tempo bulan ini
           const ts = Date.now();
           const recId = skGenId();
+          // v1.4.0: tagihan tercatat di Kas Tunai (bayar tunai dari dompet) → langsung cair
+          const rekTagihan = item.rekening || skGetRekeningList()[0];
+          const isKasTagihan = rekTagihan === KAS_TUNAI_REKENING;
           const record = {
             id: recId,
             tanggal: skGetTodayStr(),
@@ -6947,11 +7372,11 @@
             kategori: 'Tagihan Berulang',
             sumberTujuan: item.nama + ' (tagihan rutin)',
             keterangan: 'Tagihan berulang: ' + item.nama,
-            rekening: item.rekening || skGetRekeningList()[0],
+            rekening: rekTagihan,
             isKopontren: true,
             isHutang: false,
-            status: 'belum_cair',
-            tanggalCair: null,
+            status: isKasTagihan ? 'sudah_cair' : 'belum_cair',
+            tanggalCair: isKasTagihan ? ts : null,
             tanggalSetor: null,
             hashBeritaAcara: null,
             buktiFoto: null,

@@ -215,7 +215,12 @@ footer p{margin:4px 0}
 
       <div class="card">
         <h3>Rumus Saldo di Beranda:</h3>
-        <p><strong>Saldo Siap Disetor:</strong> Jumlah dana Kopontren yang saat ini nyata berada di dalam rekening bank Anda. Rumus: <code>(Total Masuk Sudah Cair) − (Total Keluar Sudah Cair)</code>.</p>
+        <p><strong>Saldo Siap Disetor:</strong> Jumlah dana Kopontren yang saat ini nyata berada di dalam rekening bank Anda. Rumus: <code>(Total Masuk Sudah Cair) − (Total Keluar Sudah Cair)</code>. Saldo ini <strong>tidak</strong> termasuk Kas Tunai (uang fisik di dompet) — keduanya ditampilkan terpisah.</p>
+      </div>
+
+      <div class="card">
+        <h3>Kas Tunai (v1.4.0) — Rekening Virtual "Dompet Fisik":</h3>
+        <p>Duit <strong>tunai fisik</strong> yang Anda terima (misal dari kasir, penjual, atau tarik tunai dari bank) dicatat dengan rekening <strong>"Kas Tunai"</strong>. Karena uangnya sudah di tangan, catatan kas tunai <strong>langsung berstatus "Sudah Cair"</strong> (melewati tahap "Belum Cair") dan menunggu penyerahan fisik ke admin lewat alur <strong>"Serahkan Kas Tunai"</strong> (lihat Bab 5).</p>
       </div>
 
       <ul class="checklist">
@@ -234,7 +239,7 @@ footer p{margin:4px 0}
         <li><strong>Jumlah Uang:</strong> Masukkan angka rupiah (format otomatis bertitik).</li>
         <li><strong>Tanggal &amp; Jam:</strong> Terisi otomatis waktu saat ini (dapat disesuaikan jika mencatat transaksi lampau).</li>
         <li><strong>Sumber / Tujuan:</strong> Tuliskan nama pihak terkait (misal: <em>Bu Fatimah - Pembelian Madu Box</em>).</li>
-        <li><strong>Kategori &amp; Rekening:</strong> Pilih kategori transaksi dan rekening bank (BCA, DANA, OVO).</li>
+        <li><strong>Kategori &amp; Rekening:</strong> Pilih kategori transaksi dan rekening bank (BCA, DANA, OVO) — atau <strong>"Kas Tunai"</strong> bila uangnya berupa uang tunai fisik (bukan mutasi bank); catatan kas tunai otomatis langsung berstatus "Sudah Cair".</li>
         <li><strong>Foto Bukti Transfer:</strong> Wajib dilampirkan jika nominal transaksi di atas Rp 1.000.000. Foto otomatis dikompres agar hemat penyimpanan.</li>
         <li><strong>Toggle Kepemilikan:</strong> Default adalah <em>Dana Kopontren</em>. Geser ke <em>Pribadi</em> jika uang tersebut milik pribadi developer namun masuk ke rekening penampung.</li>
       </ol>
@@ -283,6 +288,18 @@ footer p{margin:4px 0}
         <li>Aplikasi langsung meng-generate <strong>Berita Acara Resmi</strong> lengkap dengan stempel digital SHA-256 yang siap dikirim via WhatsApp.</li>
       </ol>
 
+      <div class="card">
+        <h3>Serahkan Kas Tunai (v1.4.0) — Khusus Uang Fisik di Dompet:</h3>
+        <p>Kas <strong>tunai fisik</strong> (rekening virtual "Kas Tunai") <strong>tidak</strong> ikut terseret oleh "Setor Semua yang Siap Disetor" — itu hanya memproses dana bank. Untuk menyerahkan uang fisik ke Kasir/Admin, gunakan alur khusus ini:</p>
+        <ol class="steps">
+          <li>Buka tab <strong>Laporan</strong>, bagian bawah → panel kuning bertepi putus <strong>"Serahkan Kas Tunai (Fisik) ke Kasir/Admin"</strong>.</li>
+          <li>Tekan tombol <strong>Serahkan Kas Tunai</strong> — nominal yang ditampilkan hanya mencakup catatan rekening "Kas Tunai" yang berstatus "Sudah Cair".</li>
+          <li>Pastikan <strong>uang fisiknya benar-benar sudah diserahkan</strong> ke Kasir/Admin, lalu setujui konfirmasi.</li>
+          <li>Selesai: status kas tunai menjadi <em>Sudah Setor (Aman di Admin)</em> + <strong>Berita Acara Serah Tunai</strong> (rincian item per item, terbilang, hash SHA-256, blok tanda tangan digital) terbuka di modal WhatsApp — tinggal <em>Share</em> ke kontak Kasir. Di bawah pilihan WhatsApp ada tombol <strong>"⬇ Simpan Berita Acara sebagai File .txt"</strong> → menghasilkan <code>berita-acara-serah-kas-YYYYMMDD-HHMM.txt</code> untuk diarsipkan sebagai bukti serah terima fisik.</li>
+        </ol>
+        <p><strong>Catatan:</strong> Anda juga bisa mencairkan uang dari bank ke dompet via menu Transfer antar-rekening ke rekening "Kas Tunai" (tarik tunai) — catatan masuknya otomatis langsung "Sudah Cair". Sebaliknya, transfer <em>dari</em> "Kas Tunai" hanya boleh sebesar saldo kas tunai yang masih di tangan.</p>
+      </div>
+
       <ul class="checklist">
         <li class="cl-title">Cek pemahaman Anda</li>
         <li><label><input type="checkbox" class="chk"><span>Saya mengerti cara membuat Berita Acara Serah Terima dana secara otomatis.</span></label></li>
@@ -300,6 +317,29 @@ footer p{margin:4px 0}
           <li><strong>WhatsApp Biasa:</strong> Membuka aplikasi WhatsApp reguler dengan teks pesan sudah terisi.</li>
           <li><strong>WhatsApp Business:</strong> Membuka lewat Share Sheet sistem operasi.</li>
           <li><strong>Salin Pesan (Copy):</strong> Menyalin teks laporan ke clipboard untuk ditempel bebas.</li>
+          <li><strong>Pilih Lingkup Laporan:</strong> Di modal kirim rekap WA ada 5
+            tombol — <em>Belum Dilapor</em> (default, satu-klik: semua yang belum
+            "Aman di Admin"), <em>Lengkap</em>, <em>Belum Cair</em>, <em>Siap Disetor</em>,
+            <em>Sudah Setor</em>. Daftar mutasi ikut menyesuaikan lingkup (tetap urut
+            per tanggal). Kalau kasir minta laporan ulang, pakai chip <em>Sudah Setor</em>
+            atau <em>Lengkap</em> — transaksi yang sudah dilaporkan tidak terkunci.
+            Di Tab Laporan ada baris <strong>Filter Status</strong> untuk melihat mana yang
+            belum dilaporkan tanpa screening manual.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Isi Laporan WA (Mutasi Harian)</h3>
+        <ul class="steps">
+          <li><strong>Mutasi per tanggal:</strong> urut dari tanggal terawal ke
+            terakhir, seperti rekening koran bank. Tiap baris:
+            <em>- MASUK/KELUAR: Keterangan - Rp nominal</em> diakhiri tag status.</li>
+          <li><strong>Tag status di tiap baris:</strong> <em>[Belum Cair]</em>,
+            <em>[Di Bank]</em>, <em>[Kas Tunai]</em>, <em>[Aman di Admin]</em> —
+            pengurus tahu persis posisi uangnya.</li>
+          <li><strong>REKAP SALDO AKHIR:</strong> uang di bank, uang kas tunai
+            (di tangan), *TOTAL UANG KOPONTREN*, menunggu transfer, dan aman di
+            admin. Nominal negatif ditulis <em>-Rp 53.000</em> (standar).</li>
         </ul>
       </div>
 
@@ -308,6 +348,8 @@ footer p{margin:4px 0}
       <ul class="checklist">
         <li class="cl-title">Cek pemahaman Anda</li>
         <li><label><input type="checkbox" class="chk"><span>Saya tahu laporan bisa dikirim ke WA Biasa, WA Business, maupun dicopy manual.</span></label></li>
+        <li><label><input type="checkbox" class="chk"><span>Saya tahu laporan WA berbentuk mutasi harian (urutan tanggal, seperti rekening koran) dengan tag status di tiap baris, dan bisa memilih lingkup (Lengkap / Belum Cair / Siap Disetor / Sudah Setor) sebelum dikirim.</span></label></li>
+        <li><label><input type="checkbox" class="chk"><span>Saya tahu cara mengirim laporan HANYA yang belum dilaporkan (chip "Belum Dilapor"), dan transaksi yang sudah dilaporkan tetap bisa dikirim ulang lewat chip "Sudah Setor"/"Lengkap".</span></label></li>
         <li><label><input type="checkbox" class="chk"><span>Saya tahu cara mengunduh laporan CSV untuk dibuka di Microsoft Excel / Google Sheets.</span></label></li>
       </ul>
     </section>
@@ -368,7 +410,7 @@ footer p{margin:4px 0}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
     Cetak Panduan / Simpan PDF
   </button>
-  <p class="f-ver">Versi Panduan: v1.1 — 29 September 2026</p>
+  <p class="f-ver">Versi Panduan: v1.2 — 7 Desember 2026 (tambahan Bab: Kas Tunai v1.4.0)</p>
 </footer>
 
 <script>
