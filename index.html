@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sekat Kas Kopontren - Pemisah Dana Penjaga Amanah</title>
   <meta name="description" content="Pencatat arus kas rekening dana Kopontren Al Ittihad yang ditampung sementara di rekening pribadi. Pemisah dana, penjaga amanah.">
   <meta name="theme-color" content="#059669">
@@ -18,8 +18,8 @@
   <style>
     :root {
       /* Primary Emerald */
-      --primary: #059669;
-      --primary-dark: #047857;
+      --primary: #047857; /* v1.4.x: lebih pekat, teks putih lebih nyaman */
+      --primary-dark: #065F46;
       --primary-light: #ECFDF5;
       --primary-border: #A7F3D0;
       
@@ -29,15 +29,15 @@
       --gold-dark: #92400E;
       
       /* 3 Tingkat Status Dana */
-      --status-belum: #F59E0B;
+      --status-belum: #D97706;
       --status-belum-bg: #FEF3C7;
       --status-belum-text: #B45309;
       
-      --status-cair: #0EA5E9;
+      --status-cair: #0284C7;
       --status-cair-bg: #E0F2FE;
       --status-cair-text: #0369A1;
       
-      --status-setor: #10B981;
+      --status-setor: #059669;
       --status-setor-bg: #D1FAE5;
       --status-setor-text: #065F46;
       
@@ -46,10 +46,10 @@
       --scope-bl-text: #6D28D9;
       
       /* Semantic Colors */
-      --danger: #EF4444;
+      --danger: #DC2626;
       --danger-bg: #FEE2E2;
       --danger-text: #B91C1C;
-      --warning: #F97316;
+      --warning: #EA580C;
       --success: #059669;
       --info: #3B82F6;
       
@@ -61,12 +61,12 @@
       --border: #E5E7EB;
       --border-light: #F3F4F6;
       --text: #111827;
-      --text-muted: #6B7280;
-      --text-soft: #9CA3AF;
+      --text-muted: #4B5563; /* v1.4.x: lebih gelap agar terbaca jelas */
+      --text-soft: #6B7280; /* v1.4.x: naikkan kontras */
       
       /* Header & Gradient */
-      --header-bg: linear-gradient(135deg, #047857 0%, #10B981 100%);
-      --hero-grad: linear-gradient(135deg, #047857 0%, #10B981 100%);
+      --header-bg: linear-gradient(135deg, #065F46 0%, #059669 100%);
+      --hero-grad: linear-gradient(135deg, #065F46 0%, #059669 100%);
       
       /* Shadows */
       --shadow-xs: 0 1px 2px rgba(0,0,0,.04);
@@ -74,7 +74,7 @@
       --shadow-md: 0 4px 6px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04);
       --shadow-lg: 0 10px 20px rgba(0,0,0,.06), 0 4px 8px rgba(0,0,0,.04);
       --shadow-xl: 0 20px 40px rgba(0,0,0,.08), 0 8px 16px rgba(0,0,0,.04);
-      --shadow-emerald: 0 14px 28px rgba(5,150,105,.22), 0 6px 12px rgba(5,150,105,.12);
+      --shadow-emerald: 0 14px 28px rgba(4,120,87,.18), 0 6px 12px rgba(4,120,87,.10);
       
       /* Radius */
       --r-sm: 8px;
@@ -87,11 +87,21 @@
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-num: 'Outfit', monospace;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      /* v1.4.x: SKALA TIPOGRAFI 6 TINGKAT — semua ukuran teks diseragamkan ke sini */
+      /* v1.5 audit: skala dinaikkan — sebelumnya caption 10.4px & body 13.6px terlalu kecil di HP */
+      --fs-xs: 0.75rem;   /* label mikro / caption (12px) */
+      --fs-sm: 0.8125rem; /* sub-label, badge, meta (13px) */
+      --fs-md: 0.9375rem; /* teks body (15px) */
+      --fs-lg: 1rem;      /* penekanan, tombol (16px) */
+      --fs-xl: 1.2rem;    /* sub-judul */
+      --fs-hero: 2.25rem; /* angka saldo hero */
+      --out-bg: #FFEDD5;
+      --out-text: #9A3412;
     }
 
     [data-theme="dark"] {
-      --primary: #10B981;
-      --primary-dark: #059669;
+      --primary: #059669; /* v1.4.x: kontras teks putih */
+      --primary-dark: #047857;
       --primary-light: #064E3B;
       --primary-border: #047857;
       
@@ -113,23 +123,26 @@
       
       --scope-bl: #A78BFA;
       --scope-bl-text: #C4B5FD;
+      --out-bg: #431407;
+      --out-text: #FDBA74;
       
       --danger: #F87171;
       --danger-bg: #450A0A;
       --danger-text: #FECACA;
       
-      --bg: #0F172A;
-      --bg-card: #1E293B;
-      --bg-elev: #243248;
-      --surface-alt: #1E293B;
-      --border: #334155;
-      --border-light: #1E293B;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --text-soft: #64748B;
+      /* v1.6 audit: netral gelap diberi rona hijau-teal agar menyatu dengan brand & lebih lembut di mata */
+      --bg: #0B1412;
+      --bg-card: #131F1C;
+      --bg-elev: #182824;
+      --surface-alt: #172521;
+      --border: #24352F;
+      --border-light: #1A2925;
+      --text: #E6EEEB;
+      --text-muted: #A3B5AF;
+      --text-soft: #75897F;
       
-      --header-bg: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
-      --hero-grad: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+      --header-bg: linear-gradient(135deg, #0E2621 0%, #123A30 100%);
+      --hero-grad: linear-gradient(145deg, #0F3B30 0%, #0D5A45 100%);
       --shadow-xs: 0 1px 2px rgba(0,0,0,.25);
       --shadow-sm: 0 2px 4px rgba(0,0,0,.35);
       --shadow-md: 0 4px 8px rgba(0,0,0,.45);
@@ -146,7 +159,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      font-size: 14px;
+      font-size: var(--fs-md);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -195,7 +208,7 @@
     }
     .brand-info { min-width: 0; }
     .brand-title {
-      font-size: 1.02rem;
+      font-size: var(--fs-lg);
       font-weight: 800;
       letter-spacing: -0.3px;
       white-space: nowrap;
@@ -204,7 +217,7 @@
       line-height: 1.2;
     }
     .brand-sub {
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       opacity: 0.88;
       font-weight: 600;
       letter-spacing: 0.2px;
@@ -226,7 +239,7 @@
       border: 1px solid rgba(255,255,255,0.18);
       padding: 4px 9px;
       border-radius: var(--r-full);
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       color: #FFFFFF;
       cursor: pointer;
@@ -336,21 +349,21 @@
       gap: 8px;
     }
     .hero-label {
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       letter-spacing: 1.6px;
       text-transform: uppercase;
       opacity: 0.9;
       font-weight: 800;
     }
     .hero-subtag {
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       opacity: 0.85;
       margin-top: 2px;
       font-weight: 500;
     }
     .hero-amount {
       font-family: var(--font-num);
-      font-size: 2.3rem;
+      font-size: var(--fs-hero);
       font-weight: 900;
       letter-spacing: -1px;
       margin: 10px 0 6px;
@@ -358,6 +371,14 @@
       line-height: 1.15;
       text-shadow: 0 2px 4px rgba(0,0,0,0.12);
     }
+    /* v1.4.x: baris kas tunai di hero — teks terang di atas gradien (kontras aman) */
+    .hero-kas-row {
+      margin-top: 6px;
+      font-size: var(--fs-sm);
+      color: rgba(255,255,255,0.92);
+      line-height: 1.35;
+    }
+
     .hero-badges-row {
       display: flex;
       flex-wrap: wrap;
@@ -373,7 +394,7 @@
       backdrop-filter: blur(8px);
       padding: 4px 10px;
       border-radius: var(--r-full);
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       border: 1px solid rgba(255,255,255,0.2);
     }
@@ -389,7 +410,7 @@
       background: transparent;
       border: none;
       color: rgba(255,255,255,0.78);
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       padding: 3px 9px;
       border-radius: var(--r-full);
@@ -446,14 +467,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: var(--fs-md);
     }
     .status-mini.belum .status-mini-icon { background: var(--status-belum-bg); color: var(--status-belum-text); }
     .status-mini.cair  .status-mini-icon { background: var(--status-cair-bg); color: var(--status-cair-text); }
     .status-mini.setor .status-mini-icon { background: var(--status-setor-bg); color: var(--status-setor-text); }
 
     .status-mini-label {
-      font-size: 0.62rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -461,7 +482,7 @@
     }
     .status-mini-value {
       font-family: var(--font-num);
-      font-size: 0.95rem;
+      font-size: var(--fs-md);
       font-weight: 800;
       color: var(--text);
       margin-top: 3px;
@@ -469,7 +490,7 @@
       line-height: 1.2;
     }
     .status-mini-count {
-      font-size: 0.64rem;
+      font-size: var(--fs-xs);
       color: var(--text-soft);
       font-weight: 600;
       margin-top: 2px;
@@ -491,28 +512,28 @@
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: var(--fs-md);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
       text-align: left;
     }
-    .quick-btn:active { transform: scale(1.05); }
+    .quick-btn:active { transform: scale(0.97); }
     @media (hover: hover) {
       .quick-btn:hover { transform: translateY(-2px); }
     }
     .quick-btn.masuk {
-      background: linear-gradient(135deg, #047857 0%, #059669 60%, #10B981 100%);
-      box-shadow: 0 6px 16px rgba(5,150,105,0.28);
+      background: linear-gradient(135deg, #065F46 0%, #047857 60%, #059669 100%);
+      box-shadow: 0 6px 16px rgba(4,120,87,0.22);
     }
     .quick-btn.keluar {
-      background: linear-gradient(135deg, #C2410C 0%, #EA580C 60%, #F97316 100%);
-      box-shadow: 0 6px 16px rgba(234,88,12,0.28);
+      background: linear-gradient(135deg, #7C2D12 0%, #C2410C 60%, #EA580C 100%);
+      box-shadow: 0 6px 16px rgba(194,65,12,0.22);
     }
     .quick-btn.transfer {
-      background: linear-gradient(135deg, #1E40AF 0%, #2563EB 60%, #3B82F6 100%);
-      box-shadow: 0 6px 16px rgba(37,99,235,0.28);
+      background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 60%, #2563EB 100%);
+      box-shadow: 0 6px 16px rgba(30,64,175,0.22);
     }
     .quick-icon-box {
       width: 38px;
@@ -526,9 +547,9 @@
     }
     .quick-title { line-height: 1.15; }
     .quick-desc {
-      font-size: 0.65rem;
+      font-size: var(--fs-xs);
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.9;
       margin-top: 2px;
     }
 
@@ -546,7 +567,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       box-shadow: var(--shadow-xs);
       animation: fadeIn 0.2s ease;
@@ -572,7 +593,7 @@
       padding: 4px 10px;
       border-radius: var(--r-full);
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       cursor: pointer;
       color: #111827;
       white-space: nowrap;
@@ -599,6 +620,10 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .kas-card:active { transform: scale(0.98); }
+    .kas-card-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.4px; color: var(--text-muted); }
+    .kas-card-amount { font-weight: 800; font-size: var(--fs-lg); color: var(--text); font-family: var(--font-num); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .kas-card-count { font-weight: 500; font-size: var(--fs-sm); color: var(--text-muted); margin-left: 6px; }
+    .home-budget-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); display: none; }
     @media (hover: hover) {
       .kas-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(200,155,60,0.22); }
     }
@@ -610,7 +635,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: var(--fs-xl);
       flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(200,155,60,0.35);
     }
@@ -623,7 +648,7 @@
       margin-bottom: 10px;
     }
     .section-title {
-      font-size: 0.88rem;
+      font-size: var(--fs-md);
       font-weight: 800;
       color: var(--text);
       display: flex;
@@ -637,7 +662,7 @@
       background: var(--primary);
     }
     .section-link {
-      font-size: 0.75rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--primary);
       cursor: pointer;
@@ -684,7 +709,7 @@
       justify-content: center;
       flex-shrink: 0;
       font-weight: 900;
-      font-size: 15px;
+      font-size: var(--fs-md);
     }
     .trx-icon.masuk {
       background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
@@ -705,7 +730,7 @@
     }
     .trx-title {
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: var(--fs-md);
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -714,7 +739,7 @@
     .trx-amount {
       font-family: var(--font-num);
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: var(--fs-md);
       text-align: right;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -722,7 +747,7 @@
     .trx-amount.masuk { color: #059669; }
     .trx-amount.keluar { color: #EA580C; }
     .trx-meta {
-      font-size: 0.7rem;
+      font-size: var(--fs-sm);
       color: #374151; /* v7: lebih gelap agar teks kecil tetap memenuhi kontras WCAG AA */
       margin-top: 3px;
       display: flex;
@@ -737,7 +762,7 @@
       gap: 4px;
       padding: 1px 7px;
       border-radius: var(--r-full);
-      font-size: 0.62rem;
+      font-size: var(--fs-xs);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -751,7 +776,7 @@
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 800;
-      font-size: 0.62rem;
+      font-size: var(--fs-xs);
     }
     .type-tag-rek {
       background: var(--surface-alt);
@@ -759,7 +784,7 @@
       padding: 1px 6px;
       border-radius: 4px;
       font-weight: 700;
-      font-size: 0.62rem;
+      font-size: var(--fs-xs);
       border: 1px solid var(--border);
     }
 
@@ -786,11 +811,11 @@
     }
     .empty-title {
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: var(--fs-md);
       color: var(--text);
       margin-bottom: 3px;
     }
-    .empty-sub { font-size: 0.74rem; color: var(--text-muted); }
+    .empty-sub { font-size: var(--fs-sm); color: var(--text-muted); }
 
     /* BOTTOM NAVIGATION */
     .bottom-nav {
@@ -816,7 +841,7 @@
       gap: 3px;
       padding: 5px 2px;
       color: var(--text-soft);
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       text-decoration: none;
       background: none;
@@ -886,19 +911,25 @@
       border: 1px solid #0C4A6E;
       color: #BAE6FD;
     }
+    /* v1.6 audit: tombol putih menyilaukan di mode malam — ganti tombol tembus pandang mengikuti warna banner */
     [data-theme="dark"] .cond-banner .banner-btn {
-      background: #FFFFFF;
-      color: #1F2937;
-      border-color: rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.06);
+      color: inherit;
+      border: 1px solid currentColor;
+      box-shadow: none;
     }
+    [data-theme="dark"] .cond-banner .banner-btn:hover { background: rgba(255,255,255,0.12); }
+    [data-theme="dark"] .cond-banner.warning { background: #2A1D0B; border-color: #5C3D12; color: #F6D58E; }
+    [data-theme="dark"] .cond-banner.info    { background: #0C2230; border-color: #17435A; color: #A9DCF3; }
+    [data-theme="dark"] .cond-banner.danger  { background: #2C1214; border-color: #5E2327; color: #F7B9BB; }
 
     [data-theme="dark"] .status-mini {
-      background: #1E293B;
-      border: 1px solid #334155;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     }
     [data-theme="dark"] .status-mini:hover {
-      background: #243248;
+      background: var(--bg-elev);
     }
 
     [data-theme="dark"] .fab-btn {
@@ -942,7 +973,7 @@
       box-shadow: var(--shadow-lg);
       color: var(--text);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: var(--fs-md);
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.12s ease;
@@ -1014,8 +1045,8 @@
       justify-content: space-between;
       margin-bottom: 14px;
     }
-    .modal-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-    .modal-subtitle { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+    .modal-title { font-size: var(--fs-lg); font-weight: 800; color: var(--text); }
+    .modal-subtitle { font-size: var(--fs-sm); color: var(--text-muted); margin-top: 2px; }
     .modal-close-btn {
       width: 44px;
       height: 44px;
@@ -1031,10 +1062,32 @@
     }
 
     /* FORM */
-    .form-group { margin-bottom: 13px; }
+    .form-group { margin-bottom: 16px; }
+    .calc-link {
+      margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 2px; background: none; border: 0; cursor: pointer;
+      font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--primary);
+    }
+    .calc-link:hover { text-decoration: underline; }
+    .form-hint { display: block; margin-top: 6px; font-size: var(--fs-xs); line-height: 1.5; color: var(--text-muted); }
+    .form-more { margin: 4px 0 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .form-more summary {
+      cursor: pointer; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted);
+      list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    .form-more summary::-webkit-details-marker { display: none; }
+    .form-more summary::before { content: '+'; width: 18px; text-align: center; font-weight: 800; color: var(--primary); }
+    .form-more[open] summary::before { content: '\2212'; }
+    .form-submit-bar {
+      position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px));
+      margin: 12px -20px calc(-20px - env(safe-area-inset-bottom, 0px));
+      padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-card); border-top: 1px solid var(--border); z-index: 2;
+    }
+    .rp-input-box .form-control#formJumlah { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
     .form-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       font-weight: 800;
       color: var(--text-muted);
       margin-bottom: 5px;
@@ -1047,7 +1100,7 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--r-md);
-      font-size: 0.88rem;
+      font-size: var(--fs-md);
       color: var(--text);
       font-family: inherit;
       outline: none;
@@ -1068,14 +1121,14 @@
       font-family: var(--font-num);
       font-weight: 800;
       color: var(--primary);
-      font-size: 1.05rem;
+      font-size: var(--fs-lg);
       pointer-events: none;
     }
     .rp-input-box input {
       padding-left: 44px;
       font-family: var(--font-num);
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: var(--fs-xl);
       letter-spacing: -0.3px;
     }
     /* F1: ACCENT PRESET — override variable sesuai atribut data-accent (light & dark) */
@@ -1122,7 +1175,7 @@
       border: 2.5px solid transparent;
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: var(--fs-md);
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -1143,12 +1196,12 @@
       padding: 9px 12px;
       box-shadow: var(--shadow-xs);
     }
-    .quick-note-text { flex: 1; min-width: 0; font-size: 0.8rem; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .quick-note-time { font-size: 0.64rem; color: var(--text-muted); white-space: nowrap; }
+    .quick-note-text { flex: 1; min-width: 0; font-size: var(--fs-md); font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .quick-note-time { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
     .qnote-act {
       border: none; background: var(--surface-alt); color: var(--text);
       min-width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-      font-size: 0.7rem; font-weight: 800; flex-shrink: 0;
+      font-size: var(--fs-sm); font-weight: 800; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
     .qnote-act.primary { background: var(--primary); color: #FFFFFF; }
@@ -1161,7 +1214,7 @@
       width: 100%; padding: 11px 12px 11px 38px;
       border: 1.5px solid var(--border); border-radius: var(--r-md);
       background: var(--surface-alt); color: var(--text);
-      font-size: 0.88rem; font-weight: 600; outline: none;
+      font-size: var(--fs-md); font-weight: 600; outline: none;
     }
     .search-box input:focus { border-color: var(--primary); }
     .gs-row {
@@ -1174,14 +1227,14 @@
     .gs-row-ic {
       width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.9rem;
+      font-weight: 900; font-size: var(--fs-md);
     }
-    .gs-row-title { font-size: 0.8rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gs-row-sub { font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gs-row-title { font-size: var(--fs-md); font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gs-row-sub { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* F4: KALKULATOR */
     .kalk-display {
-      font-family: var(--font-num); font-size: 1.35rem; font-weight: 800;
+      font-family: var(--font-num); font-size: var(--fs-xl); font-weight: 800;
       text-align: right; background: var(--surface-alt);
       border: 1px solid var(--border); border-radius: var(--r-md);
       padding: 12px 14px; margin-bottom: 10px; min-height: 52px;
@@ -1190,7 +1243,7 @@
     .kalk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .kalk-key {
       padding: 12px 0; border: 1px solid var(--border); background: var(--bg-card);
-      border-radius: var(--r-md); font-size: 1rem; font-weight: 800; cursor: pointer; color: var(--text);
+      border-radius: var(--r-md); font-size: var(--fs-lg); font-weight: 800; cursor: pointer; color: var(--text);
     }
     .kalk-key.op { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
     .kalk-key.eq { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
@@ -1203,7 +1256,7 @@
     .lamp-hapus {
       position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
       border-radius: 50%; border: none; background: rgba(0,0,0,.65);
-      color: #fff; font-size: 0.65rem; cursor: pointer; line-height: 1;
+      color: #fff; font-size: var(--fs-xs); cursor: pointer; line-height: 1;
     }
     .detail-lampiran-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
     .detail-lampiran-grid img { width: 100%; height: 96px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--border); cursor: zoom-in; }
@@ -1211,7 +1264,7 @@
     /* F9: HASIL PENCOCOKAN MUTASI BANK */
     .mutasi-match-row {
       background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 9px 10px; margin-bottom: 6px; font-size: 0.72rem;
+      border-radius: var(--r-md); padding: 9px 10px; margin-bottom: 6px; font-size: var(--fs-sm);
     }
 
     .form-row {
@@ -1232,7 +1285,7 @@
       padding: 7px 10px;
       border-radius: var(--r-sm);
       border: none;
-      font-size: 0.76rem;
+      font-size: var(--fs-sm);
       font-weight: 800;
       cursor: pointer;
       background: transparent;
@@ -1249,7 +1302,7 @@
       border-radius: var(--r-md);
       border: none;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: var(--fs-md);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1285,7 +1338,7 @@
       width: auto;
       margin: 14px auto 0;
       padding: 10px 20px;
-      font-size: 0.85rem;
+      font-size: var(--fs-md);
       display: inline-flex;
     }
 
@@ -1305,7 +1358,7 @@
       border-radius: var(--r-sm);
       border: none;
       background: transparent;
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       font-weight: 800;
       color: var(--text-muted);
       cursor: pointer;
@@ -1335,7 +1388,7 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--r-md);
-      font-size: 0.82rem;
+      font-size: var(--fs-md);
       color: var(--text);
       outline: none;
     }
@@ -1351,7 +1404,7 @@
       border-radius: var(--r-full);
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -1394,7 +1447,7 @@
     }
     .detail-amount {
       font-family: var(--font-num);
-      font-size: 2rem;
+      font-size: var(--fs-hero);
       font-weight: 900;
       letter-spacing: -0.5px;
       margin: 4px 0;
@@ -1409,7 +1462,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      font-size: 0.82rem;
+      font-size: var(--fs-md);
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-light);
     }
@@ -1423,7 +1476,7 @@
     }
     .hash-code {
       font-family: monospace;
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       background: var(--surface-alt);
       padding: 4px 6px;
       border-radius: 4px;
@@ -1483,13 +1536,20 @@
       color: var(--text);
       flex-shrink: 0;
     }
-    .setting-text strong { display: block; font-size: 0.85rem; color: var(--text); }
-    .setting-text small { font-size: 0.7rem; color: var(--text-muted); }
+    .setting-text strong { display: block; font-size: var(--fs-md); color: var(--text); }
+    .setting-text small { font-size: var(--fs-sm); color: var(--text-muted); }
+
+    .brand-fallback {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; border-radius: 10px;
+      background: rgba(255,255,255,0.16); color: #FFFFFF;
+      font-family: var(--font-num); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em;
+    }
 
     /* TOAST */
     .toast-container {
       position: fixed;
-      top: calc(14px + env(safe-area-inset-top, 0px));
+      top: calc(84px + env(safe-area-inset-top, 0px)); /* v1.6 audit: di bawah header, tidak menutupi tombol cari/tema */
       left: 16px;
       right: 16px;
       max-width: 480px;
@@ -1501,11 +1561,11 @@
       gap: 8px;
     }
     .toast {
-      background: #1E293B;
+      background: #13201C;
       color: #FFFFFF;
       padding: 12px 16px;
       border-radius: var(--r-md);
-      font-size: 0.82rem;
+      font-size: var(--fs-md);
       font-weight: 700;
       box-shadow: var(--shadow-lg);
       display: flex;
@@ -1526,7 +1586,7 @@
       color: #FFFFFF;
       padding: 4px 10px;
       border-radius: var(--r-full);
-      font-size: 0.72rem;
+      font-size: var(--fs-sm);
       font-weight: 800;
       cursor: pointer;
     }
@@ -1574,7 +1634,7 @@
     /* ASCII BOX */
     .ascii-box {
       font-family: monospace;
-      font-size: 0.75rem;
+      font-size: var(--fs-sm);
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--r-md);
@@ -1595,7 +1655,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.74rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--primary);
       transition: height 0.15s ease;
@@ -1633,7 +1693,7 @@
 
     /* BANNER NOTIFIKASI PEMBARUAN APLIKASI */
     .update-banner {
-      background: linear-gradient(135deg, #047857 0%, #10B981 100%);
+      background: linear-gradient(135deg, #065F46 0%, #059669 100%);
       color: #FFFFFF;
       padding: 10px 14px;
       margin: 0 16px 12px;
@@ -1665,13 +1725,13 @@
     .update-banner-text { flex: 1; min-width: 0; }
     .update-banner-text strong {
       display: block;
-      font-size: 0.82rem;
+      font-size: var(--fs-md);
       font-weight: 800;
       line-height: 1.2;
     }
     .update-banner-text small {
       display: block;
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
       opacity: 0.9;
       margin-top: 2px;
       line-height: 1.3;
@@ -1683,7 +1743,7 @@
       padding: 6px 14px;
       border-radius: var(--r-full);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: var(--fs-sm);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1701,11 +1761,192 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: var(--fs-md);
       flex-shrink: 0;
       opacity: 0.8;
     }
     .update-banner-close:hover { opacity: 1; background: rgba(255,255,255,0.15); }
+
+    /* =====================================================================
+       v1.5 UI/UX AUDIT — lapisan penyegaran visual & kejelasan
+       Ditaruh paling akhir agar menimpa gaya lama tanpa mengubah logika JS.
+       ===================================================================== */
+    body { line-height: 1.55; }
+
+    /* Header: target sentuh ≥40px */
+    .hdr-btn { width: 40px; height: 40px; }
+    .sync-badge { min-height: 32px; padding: 6px 10px; }
+
+    /* Judul halaman yang jelas di setiap tab */
+    .page-head { margin: 4px 2px 16px; }
+    .page-title { font-size: var(--fs-xl); font-weight: 800; letter-spacing: -0.3px; color: var(--text); line-height: 1.25; }
+    .page-sub { font-size: var(--fs-sm); color: var(--text-muted); margin-top: 2px; }
+    .page-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+
+    /* Label form: sentence case lebih ramah dibaca daripada UPPERCASE tebal */
+    .form-label { text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--text); }
+
+    /* HERO: hapus bola dekoratif, perjelas hierarki */
+    .hero-card { padding: 20px; }
+    .hero-card::before, .hero-card::after { display: none; }
+    .hero-top { flex-direction: column; align-items: stretch; gap: 14px; }
+    .hero-toggle-type { display: flex; width: 100%; padding: 4px; }
+    .hero-type-btn { flex: 1; font-size: var(--fs-sm); padding: 8px 10px; min-height: 36px; }
+    .hero-label { letter-spacing: 0.08em; }
+    .hero-amount { margin: 16px 0 4px; text-shadow: none; letter-spacing: -1.2px; }
+    .hero-chip { font-size: var(--fs-xs); padding: 5px 10px; }
+
+    /* ALUR DANA: 3 kartu status jadi langkah bernomor yang menjelaskan prosesnya */
+    .flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 2px 8px; }
+    .flow-title { font-size: var(--fs-md); font-weight: 800; color: var(--text); }
+    .flow-hint { font-size: var(--fs-xs); color: var(--text-muted); }
+    .status-row { gap: 8px; }
+    .status-mini { text-align: left; padding: 12px; overflow: visible; }
+    .status-mini::before { display: none; }
+    .status-mini::after {
+      content: ''; position: absolute; top: 50%; right: -8px; width: 8px; height: 2px;
+      background: var(--border); transform: translateY(-50%);
+    }
+    .status-mini:last-child::after { display: none; }
+    .status-step {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      font-family: var(--font-num); font-size: var(--fs-xs); font-weight: 800;
+    }
+    .status-mini.belum .status-step { background: var(--status-belum-bg); color: var(--status-belum-text); }
+    .status-mini.cair  .status-step { background: var(--status-cair-bg);  color: var(--status-cair-text); }
+    .status-mini.setor .status-step { background: var(--status-setor-bg); color: var(--status-setor-text); }
+    .status-mini-label {
+      text-transform: none; letter-spacing: 0; font-size: var(--fs-xs); font-weight: 700;
+      color: var(--text-muted); margin-top: 8px; line-height: 1.3; min-height: 2.6em;
+    }
+    .status-mini-value { font-size: var(--fs-md); margin-top: 2px; }
+    #viewLaporan .status-mini .status-mini-label { margin-top: 0; }
+
+    /* AKSI CEPAT: 3 kolom sejajar (sebelumnya tombol ke-3 yatim di grid 2 kolom).
+       Gaya tonal menggantikan 3 gradien jenuh yang saling bersaing. */
+    .quick-actions { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .quick-btn, .quick-btn.masuk, .quick-btn.keluar, .quick-btn.transfer,
+    [data-theme="dark"] .quick-btn.masuk,
+    [data-theme="dark"] .quick-btn.keluar,
+    [data-theme="dark"] .quick-btn.transfer {
+      background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      flex-direction: column; align-items: flex-start; gap: 10px;
+      padding: 14px 12px; min-height: 108px;
+    }
+    @media (hover: hover) { .quick-btn:hover { box-shadow: var(--shadow-md); } }
+    .quick-btn.masuk .quick-icon-box, [data-theme="dark"] .quick-btn.masuk .quick-icon-box { background: var(--status-setor-bg); color: var(--status-setor-text); }
+    .quick-btn.keluar .quick-icon-box, [data-theme="dark"] .quick-btn.keluar .quick-icon-box { background: var(--out-bg); color: var(--out-text); }
+    .quick-btn.transfer .quick-icon-box, [data-theme="dark"] .quick-btn.transfer .quick-icon-box { background: var(--status-cair-bg); color: var(--status-cair-text); }
+    .quick-title { font-size: var(--fs-sm); font-weight: 800; }
+    .quick-desc { font-size: var(--fs-xs); color: var(--text-muted); opacity: 1; font-weight: 500; line-height: 1.35; }
+
+    /* FAB duplikat dengan Aksi Cepat di Beranda — sembunyikan di sana saja */
+    #app:has(#viewHome.active) .fab-btn { display: none; }
+
+    .banner-container:empty { display: none; }
+    .home-section { margin-top: 20px; }
+    .kas-card-icon { color: #FFFFFF; }
+    .section-link { padding: 8px 10px; min-height: 36px; border-radius: var(--r-sm); }
+    @media (hover: hover) { .section-link:hover { background: var(--primary-light); } }
+    .qnote-act { min-width: 34px; height: 34px; }
+    .trx-card { padding: 14px; }
+
+    /* BOTTOM NAV: indikator pil pada tab aktif + latar kaca */
+    .bottom-nav {
+      background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+    }
+    .nav-tab { min-height: 54px; gap: 4px; }
+    .nav-tab svg { width: 56px; height: 30px; padding: 4px 16px; border-radius: var(--r-full); transition: background 0.2s var(--ease); }
+    .nav-tab.active svg { transform: none; background: var(--primary-light); }
+    .nav-tab.active span { color: var(--text); font-weight: 800; }
+
+    /* PENGATURAN: daftar berkelompok (gaya iOS/Android modern) */
+    .setting-list { gap: 22px; }
+    .setting-group-title {
+      font-size: var(--fs-xs); font-weight: 800; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 0 4px 8px;
+    }
+    .setting-group.danger .setting-group-title { color: var(--danger-text); }
+    .setting-group-body {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-xs);
+    }
+    .setting-group-body .setting-card {
+      border: none; border-radius: 0; border-bottom: 1px solid var(--border);
+      min-height: 64px; gap: 12px;
+    }
+    .setting-group-body > :last-child { border-bottom: none; }
+    @media (hover: hover) { .setting-card:hover { background: var(--surface-alt); } }
+    .setting-info { min-width: 0; }
+    .setting-text { min-width: 0; }
+    .setting-text small { display: block; line-height: 1.4; margin-top: 1px; }
+    .setting-meta { font-size: var(--fs-xs) !important; color: var(--text-soft) !important; }
+    .setting-chev { color: var(--text-soft); flex-shrink: 0; }
+    .setting-state { font-size: var(--fs-lg); color: var(--text-soft); flex-shrink: 0; }
+    .text-danger { color: var(--danger) !important; }
+    .setting-subaction {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 10px 16px 12px 64px; border: none; border-bottom: 1px solid var(--border);
+      background: transparent; color: var(--primary); font: inherit;
+      font-size: var(--fs-sm); font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .ic-gray   { background: var(--surface-alt) !important;     color: var(--text) !important; }
+    .ic-green  { background: var(--status-setor-bg) !important; color: var(--status-setor-text) !important; }
+    .ic-blue   { background: var(--status-cair-bg) !important;  color: var(--status-cair-text) !important; }
+    .ic-amber  { background: var(--status-belum-bg) !important; color: var(--status-belum-text) !important; }
+    .ic-red    { background: var(--danger-bg) !important;       color: var(--danger-text) !important; }
+    .ic-violet { background: color-mix(in srgb, var(--scope-bl) 14%, var(--bg-card)) !important; color: var(--scope-bl-text) !important; }
+    .ic-rose   { background: color-mix(in srgb, #E11D48 12%, var(--bg-card)) !important; color: #E11D48 !important; }
+
+    /* LAPORAN: kartu aksi & ekspor ringkas */
+    .action-card {
+      padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--border);
+      background: var(--bg-card); box-shadow: var(--shadow-xs);
+    }
+    .action-card.gold { background: var(--gold-light); border: 1px dashed var(--gold); }
+    .action-card + .action-card { margin-top: 10px; }
+    .action-card-title { font-size: var(--fs-md); font-weight: 800; color: var(--text); }
+    .action-card p { font-size: var(--fs-sm); color: var(--text-muted); margin: 4px 0 12px; line-height: 1.5; }
+    .export-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .export-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      min-height: 76px; padding: 10px 6px; border-radius: var(--r-md);
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+      font: inherit; font-size: var(--fs-xs); font-weight: 700; text-align: center; line-height: 1.3;
+      cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .export-tile svg { color: var(--primary); }
+    .export-tile:active { transform: scale(0.97); }
+    @media (hover: hover) { .export-tile:hover { box-shadow: var(--shadow-md); } }
+    .copy-btn {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--primary);
+      font: inherit; font-size: var(--fs-xs); font-weight: 700; padding: 6px 10px;
+      border-radius: var(--r-full); cursor: pointer; text-transform: none; letter-spacing: 0;
+    }
+    .sub-heading { font-size: var(--fs-sm); font-weight: 800; color: var(--text); margin: 22px 2px 10px; }
+
+    /* Aksesibilitas: fokus keyboard untuk semua elemen yang bisa diklik */
+    [role="button"]:focus-visible, .status-mini:focus-visible, .kas-card:focus-visible,
+    .export-tile:focus-visible, .setting-subaction:focus-visible, .copy-btn:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .status-mini { padding: 10px 8px; }
+      .status-mini-value { font-size: var(--fs-sm); }
+      .quick-desc { display: none; }
+      .quick-btn { min-height: 88px; }
+    }
 
     /* PRINT LAYOUT — hanya cetak tab aktif, sembunyikan semua UI interaktif */
     @media print {
@@ -1741,7 +1982,7 @@
           <small>Ada pembaruan aplikasi. Klik untuk memperbarui sekarang.</small>
         </div>
         <button class="update-banner-btn" onclick="skApplyUpdate()">Perbarui</button>
-        <button class="update-banner-close" onclick="skDismissUpdate()" aria-label="Tutup">✕</button>
+        <button class="update-banner-close" onclick="skDismissUpdate()" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
 
@@ -1749,7 +1990,7 @@
     <header class="top-header">
       <div class="header-brand">
         <div class="brand-icon">
-          <img src="./icon-192.png" alt="Logo Sekat Kas" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+          <img src="./icon-192.png" alt="Logo Sekat Kas" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.outerHTML='<span class=&quot;brand-fallback&quot; aria-label=&quot;Sekat Kas&quot;>SK</span>'">
         </div>
         <div class="brand-info">
           <div class="brand-title">Sekat Kas Kopontren</div>
@@ -1791,7 +2032,7 @@
         <div class="hero-amount" id="heroSaldoAmount">Rp 0</div>
 
         <!-- v1.4.0: kas tunai (dompet fisik) — tidak ikut dalam saldo di atas -->
-        <div id="heroKasRow" style="margin-top:6px;font-size:0.72rem;color:var(--text-muted);line-height:1.35;"></div>
+        <div id="heroKasRow" class="hero-kas-row"></div>
 
         <div class="hero-badges-row">
           <div class="hero-chip" id="heroTrendChip">
@@ -1805,30 +2046,64 @@
         </div>
       </div>
 
-      <!-- 3 STATUS MINI CARDS -->
-      <div class="status-row">
-        <div class="status-mini belum" onclick="skGoToStatusTab('belum_cair')">
-          <div class="status-mini-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <!-- v1.5 audit: peringatan penting tampil langsung di bawah saldo, bukan terkubur di bawah catatan -->
+      <div class="banner-container" id="homeBanners"></div>
+
+      <!-- v1.5 audit: AKSI CEPAT dinaikkan — tugas paling sering harus paling mudah dijangkau -->
+      <div class="quick-actions">
+        <button class="quick-btn masuk" onclick="skBukaFormMasuk()">
+          <div class="quick-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
           </div>
+          <div>
+            <div class="quick-title">Catat Masuk</div>
+            <div class="quick-desc">Uang masuk ke rekening</div>
+          </div>
+        </button>
+
+        <button class="quick-btn keluar" onclick="skBukaFormKeluar()">
+          <div class="quick-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </div>
+          <div>
+            <div class="quick-title">Catat Keluar</div>
+            <div class="quick-desc">Belanja, setor, biaya</div>
+          </div>
+        </button>
+
+        <button class="quick-btn transfer" onclick="skBukaTransfer()">
+          <div class="quick-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <div>
+            <div class="quick-title">Transfer</div>
+            <div class="quick-desc">Antar bank / e-wallet</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- v1.5 audit: 3 status = 3 langkah berurutan; diberi nomor & judul agar alurnya langsung dipahami -->
+      <div class="flow-head">
+        <div class="flow-title">Alur Dana</div>
+        <div class="flow-hint">Ketuk untuk lihat transaksinya</div>
+      </div>
+      <div class="status-row">
+        <div class="status-mini belum" onclick="skGoToStatusTab('belum_cair')" aria-label="Langkah 1, Menunggu Transfer">
+          <span class="status-step">1</span>
           <div class="status-mini-label">Menunggu Transfer</div>
           <div class="status-mini-value" id="valBelumCair">Rp 0</div>
           <div class="status-mini-count" id="cntBelumCair">0 trx</div>
         </div>
 
-        <div class="status-mini cair" onclick="skGoToStatusTab('sudah_cair')">
-          <div class="status-mini-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
+        <div class="status-mini cair" onclick="skGoToStatusTab('sudah_cair')" aria-label="Langkah 2, Siap Disetor">
+          <span class="status-step">2</span>
           <div class="status-mini-label">Siap Disetor</div>
           <div class="status-mini-value" id="valSudahCair">Rp 0</div>
           <div class="status-mini-count" id="cntSudahCair">0 trx</div>
         </div>
 
-        <div class="status-mini setor" onclick="skGoToStatusTab('sudah_setor')">
-          <div class="status-mini-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
+        <div class="status-mini setor" onclick="skGoToStatusTab('sudah_setor')" aria-label="Langkah 3, Aman di Admin">
+          <span class="status-step">3</span>
           <div class="status-mini-label">Aman di Admin</div>
           <div class="status-mini-value" id="valSudahSetor">Rp 0</div>
           <div class="status-mini-count" id="cntSudahSetor">0 trx</div>
@@ -1838,11 +2113,13 @@
       <!-- v1.4.0: KARTU KAS TUNAI — uang fisik di dompet (rekening virtual) -->
       <div id="kasTunaiCard" onclick="skGoToRekeningFilter('Kas Tunai')"
            class="kas-card">
-        <div class="kas-card-icon">💵</div>
+        <div class="kas-card-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+        </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.4px;">KAS TUNAI &middot; Fisik di Tangan Anda (Dompet)</div>
-          <div style="font-weight:800;font-size:1.05rem;color:var(--text)"><span id="valKasTunai">Rp 0</span>
-            <span id="cntKasTunai" style="font-weight:500;font-size:0.7rem;color:var(--text-muted)">0 transaksi siap diserahkan</span>
+          <div class="kas-card-label">Kas Tunai &middot; uang fisik di dompet Anda</div>
+          <div class="kas-card-amount"><span id="valKasTunai">Rp 0</span>
+            <span id="cntKasTunai" class="kas-card-count">0 transaksi siap diserahkan</span>
           </div>
         </div>
         <button class="banner-btn" onclick="event.stopPropagation(); skKonfirmasiSerahKas()" title="Serahkan kas tunai fisik ke Kasir/Admin Kopontren">
@@ -1850,51 +2127,18 @@
         </button>
       </div>
 
-      <!-- AKSI CEPAT (2 TOMBOL BESAR) -->
-      <div class="quick-actions">
-        <button class="quick-btn masuk" onclick="skBukaFormMasuk()">
-          <div class="quick-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 5 5 12"/></svg>
-          </div>
-          <div>
-            <div class="quick-title">+ Catat Masuk</div>
-            <div class="quick-desc">Uang masuk rekening</div>
-          </div>
-        </button>
-
-        <button class="quick-btn keluar" onclick="skBukaFormKeluar()">
-          <div class="quick-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 19 19 12"/></svg>
-          </div>
-          <div>
-            <div class="quick-title">− Catat Keluar</div>
-            <div class="quick-desc">Belanja / setor / biaya</div>
-          </div>
-        </button>
-
-        <button class="quick-btn transfer" onclick="skBukaTransfer()">
-          <div class="quick-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          </div>
-          <div>
-            <div class="quick-title">⇄ Transfer Rekening</div>
-            <div class="quick-desc">Pindah saldo antar bank / e-wallet</div>
-          </div>
-        </button>
-      </div>
-
       <!-- ANGGARAN BULANAN — kartu ringkasan di Beranda -->
-      <div id="homeBudgetCard" style="display:none;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow-sm);">
+      <div id="homeBudgetCard" class="home-budget-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
-          <div style="font-size:0.85rem;font-weight:800;color:var(--primary-dark);">💰 Anggaran Bulanan</div>
+          <div style="font-size: var(--fs-md);font-weight:800;color:var(--primary-dark);">Anggaran Bulanan</div>
           <button class="section-link" onclick="skBukaAnggaran()">Atur →</button>
         </div>
-        <div id="homeBudgetSub" style="font-size:0.7rem;color:var(--text-muted);margin-bottom:8px;"></div>
+        <div id="homeBudgetSub" style="font-size: var(--fs-sm);color:var(--text-muted);margin-bottom:8px;"></div>
         <div id="homeBudgetBody" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
       <!-- F2: CATATAN CEPAT -->
-      <div style="margin-top:4px;">
+      <div class="home-section">
         <div class="section-head">
           <div class="section-title">
             <span class="section-pill"></span>
@@ -1903,17 +2147,14 @@
           <button class="section-link" onclick="skBukaFormCatatan()">+ Tambah</button>
         </div>
         <div id="quickNotesList" style="display:flex;flex-direction:column;gap:6px;"></div>
-        <div id="quickNotesDoneRow" style="display:none;margin-top:6px;font-size:0.68rem;color:var(--text-muted);text-align:center;">
+        <div id="quickNotesDoneRow" style="display:none;margin-top:6px;font-size: var(--fs-xs);color:var(--text-muted);text-align:center;">
           <span id="quickNotesDoneCount"></span>
           <button class="section-link" style="margin-left:6px;" onclick="skBersihkanCatatanSelesai()">bersihkan</button>
         </div>
       </div>
 
-      <!-- CONDITIONAL BANNERS -->
-      <div class="banner-container" id="homeBanners"></div>
-
       <!-- TRANSAKSI TERAKHIR -->
-      <div class="section-head">
+      <div class="section-head home-section">
         <div class="section-title">
           <span class="section-pill"></span>
           Transaksi Terakhir
@@ -1926,12 +2167,12 @@
 
     <!-- ==================== VIEW 2: RIWAYAT ==================== -->
     <section class="view-content" id="viewRiwayat">
-      <div class="section-head" style="margin-bottom:12px;">
-        <div class="section-title">
-          <span class="section-pill"></span>
-          Riwayat Catatan Kas
+      <div class="page-head page-head-row">
+        <div>
+          <h2 class="page-title">Riwayat</h2>
+          <p class="page-sub"><span class="badge-chip" id="riwayatCountBadge">0 Transaksi</span></p>
         </div>
-        <span class="badge-chip" id="riwayatCountBadge">0 Transaksi</span>
+        <button type="button" class="section-link" onclick="skCariDuplikat()">Cek duplikat</button>
       </div>
 
       <!-- SEARCH BOX -->
@@ -1969,9 +2210,9 @@
       <!-- STATUS & TYPE FILTER CHIPS -->
       <div class="tab-pills" id="riwayatStatusTabs">
         <button class="tab-pill active" data-status="all" onclick="skSetStatusFilter('all')">Semua Status</button>
-        <button class="tab-pill" data-status="belum_cair" onclick="skSetStatusFilter('belum_cair')">Menunggu</button>
-        <button class="tab-pill" data-status="sudah_cair" onclick="skSetStatusFilter('sudah_cair')">Siap Setor</button>
-        <button class="tab-pill" data-status="sudah_setor" onclick="skSetStatusFilter('sudah_setor')">Disetor</button>
+        <button class="tab-pill" data-status="belum_cair" onclick="skSetStatusFilter('belum_cair')">Menunggu Transfer</button>
+        <button class="tab-pill" data-status="sudah_cair" onclick="skSetStatusFilter('sudah_cair')">Siap Disetor</button>
+        <button class="tab-pill" data-status="sudah_setor" onclick="skSetStatusFilter('sudah_setor')">Aman di Admin</button>
       </div>
 
       <!-- v1.4.0: FILTER REKENING (dompet fisik) -->
@@ -1980,25 +2221,15 @@
         <button class="tab-pill" data-rek="Kas Tunai" onclick="skSetRekeningFilter('Kas Tunai')">Kas Tunai (Dompet)</button>
       </div>
 
-      <!-- CEK TRANSAKSI DUPLIKAT -->
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button class="btn btn-secondary" style="flex:1;" onclick="skCariDuplikat()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Cek Duplikat
-        </button>
-      </div>
-
       <!-- LIST RIWAYAT -->
       <div class="trx-list" id="riwayatTrxList"></div>
     </section>
 
     <!-- ==================== VIEW 3: LAPORAN & BERITA ACARA ==================== -->
     <section class="view-content" id="viewLaporan">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title">
-          <span class="section-pill"></span>
-          Laporan ke Pengurus
-        </div>
+      <div class="page-head">
+        <h2 class="page-title">Laporan ke Pengurus</h2>
+        <p class="page-sub">Pilih periode, cek ringkasan, lalu kirim atau setor.</p>
       </div>
 
       <!-- PILIH PERIODE LAPORAN -->
@@ -2014,13 +2245,13 @@
 
       <!-- v1.4.x: FILTER STATUS (workflow: mana yang belum dilaporkan ke kasir) -->
       <div style="margin:12px 0 0;">
-        <div class="form-label" style="margin-bottom:6px;">Filter Status — lihat mana yang belum dilaporkan ke kasir</div>
+        <div class="form-label" style="margin-bottom:6px;">Status — cari yang belum dilaporkan ke kasir</div>
         <div id="lapStatusChips" class="filter-scroll">
           <button class="filter-chip active" data-lapstatus="semua" onclick="skSetLaporanStatusFilter('semua')">Semua Status</button>
           <button class="filter-chip" data-lapstatus="belum_lapor" onclick="skSetLaporanStatusFilter('belum_lapor')">Belum Dilapor</button>
-          <button class="filter-chip" data-lapstatus="belum" onclick="skSetLaporanStatusFilter('belum')">Belum Cair</button>
+          <button class="filter-chip" data-lapstatus="belum" onclick="skSetLaporanStatusFilter('belum')">Menunggu Transfer</button>
           <button class="filter-chip" data-lapstatus="cair" onclick="skSetLaporanStatusFilter('cair')">Siap Disetor</button>
-          <button class="filter-chip" data-lapstatus="setor" onclick="skSetLaporanStatusFilter('setor')">Sudah Setor</button>
+          <button class="filter-chip" data-lapstatus="setor" onclick="skSetLaporanStatusFilter('setor')">Aman di Admin</button>
         </div>
       </div>
 
@@ -2042,60 +2273,83 @@
 
       <!-- v1.3: state kosong — muncul saat tidak ada transaksi di periode terpilih -->
       <div id="laporanEmptyHint" style="display:none;margin-bottom:14px;background:var(--gold-light);border:1px solid rgba(200,155,60,.4);border-radius:var(--r-lg);padding:12px 14px;">
-        <div style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);">📭 Tidak ada transaksi di periode ini</div>
-        <p id="lapEmptyDetail" style="font-size:0.72rem;color:var(--text-muted);margin:4px 0 8px;line-height:1.45;"></p>
+        <div style="font-size: var(--fs-md);font-weight:800;color:var(--gold-dark);">Tidak ada transaksi di periode ini</div>
+        <p id="lapEmptyDetail" style="font-size: var(--fs-sm);color:var(--text-muted);margin:4px 0 8px;line-height:1.45;"></p>
         <button class="btn btn-secondary" style="width:100%;"
           onclick="document.getElementById('laporanPeriodSelect').value='semua';skRenderLaporan();">
           Lihat Semua Catatan
         </button>
       </div>
 
+      <!-- v1.5 audit: aksi setor/serah (inti alur kerja) dinaikkan dari dasar halaman -->
+      <div class="sub-heading" style="margin-top:6px;">Langkah berikutnya</div>
+      <div class="action-card">
+        <div class="action-card-title" style="color:var(--status-setor-text);">Setor dana bank ke Admin Kopontren</div>
+        <p>
+          Setor semua transaksi bank berstatus "Siap Disetor". Berita Acara resmi dibuat otomatis lengkap dengan kode verifikasi.
+          <strong>Kas Tunai tidak termasuk</strong> — gunakan kartu di bawahnya.
+        </p>
+        <button class="btn btn-setor" onclick="skKonfirmasiSetorMassal()">
+          Setor Semua Dana Bank (<span id="setorMassalNominal">Rp 0</span>)
+        </button>
+      </div>
+      <div class="action-card gold">
+        <div class="action-card-title" style="color:var(--gold-dark);">Serahkan kas tunai (fisik) ke Kasir/Admin</div>
+        <p>
+          Khusus uang <strong>fisik</strong> di dompet. Setelah diserahkan, statusnya menjadi "Aman di Admin"
+          dan <strong>Berita Acara Serah Tunai</strong> bisa langsung dibagikan ke WhatsApp Kasir.
+        </p>
+        <button class="btn btn-setor" onclick="skKonfirmasiSerahKas()">
+          Serahkan Kas Tunai (<span id="serahKasNominal">Rp 0</span>)
+        </button>
+      </div>
+
       <!-- PREVIEW REKAP PLAIN ASCII -->
-      <div class="form-label" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>Format Pesan WhatsApp (Plain ASCII)</span>
-        <span id="salinTeksLabel" style="font-size:0.68rem;color:var(--primary);cursor:pointer;" onclick="skSalinLaporanText()">Salin Teks</span>
+      <div class="sub-heading" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Pratinjau pesan WhatsApp</span>
+        <button type="button" class="copy-btn" id="salinTeksLabel" onclick="skSalinLaporanText()">Salin Teks</button>
       </div>
       <div class="ascii-box" id="laporanAsciiPreview">Menyiapkan rekap...</div>
 
-      <!-- TOMBOL KIRIM WA & EXPORT -->
-      <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;">
+      <!-- TOMBOL KIRIM WA & EXPORT — 1 aksi utama, sisanya ringkas -->
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
         <button class="btn btn-primary" onclick="skBukaWaPicker('laporan')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Kirim Rekap Laporan via WhatsApp
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Kirim Rekap via WhatsApp
         </button>
 
-        <button class="btn btn-secondary" onclick="skExportCSV()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Unduh Laporan Format Excel / CSV
-        </button>
-
-        <button class="btn btn-secondary" id="eksporSheetsBtn" onclick="skEksporKeSheets(this)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-          Ekspor Semua Data ke Google Sheets
-        </button>
+        <div class="export-grid">
+          <button type="button" class="export-tile" onclick="skExportCSV()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Unduh Excel/CSV
+          </button>
+          <button type="button" class="export-tile" id="eksporSheetsBtn" onclick="skEksporKeSheets(this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            Google Sheets
+          </button>
+          <button type="button" class="export-tile" onclick="skCetakLaporanPDF()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak / PDF
+          </button>
+        </div>
         <div id="eksporSheetsResult" style="display:none;"></div>
-
-        <button class="btn btn-secondary" onclick="skCetakLaporanPDF()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          Cetak / Simpan PDF
-        </button>
       </div>
 
       <!-- STATISTIK VISUAL (F13) -->
       <div style="margin-top:24px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
-        <div style="font-size:0.95rem;font-weight:800;color:var(--text);">Statistik Visual</div>
-        <p style="font-size:0.72rem;color:var(--text-muted);margin:4px 0 12px;">Grafik 6 bulan terakhir &amp; distribusi pengeluaran bulan ini (Canvas, tanpa library).</p>
+        <div style="font-size: var(--fs-md);font-weight:800;color:var(--text);">Statistik Visual</div>
+        <p style="font-size: var(--fs-sm);color:var(--text-muted);margin:4px 0 12px;">Grafik 6 bulan terakhir &amp; distribusi pengeluaran bulan ini.</p>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Pemasukan vs Pengeluaran (6 Bulan)</span>
-          <span style="display:flex;gap:8px;font-size:0.68rem;color:var(--text-muted);font-weight:700;">
+          <span style="font-size: var(--fs-sm);font-weight:700;color:var(--text-muted);">Pemasukan vs Pengeluaran (6 Bulan)</span>
+          <span style="display:flex;gap:8px;font-size: var(--fs-xs);color:var(--text-muted);font-weight:700;">
             <span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--success);"></span> Masuk</span>
             <span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--danger);"></span> Keluar</span>
           </span>
         </div>
         <canvas id="statikBarCanvas" style="width:100%;height:190px;display:block;"></canvas>
 
-        <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin:16px 0 8px;">Distribusi Pengeluaran per Kategori (Bulan Ini)</div>
+        <div style="font-size: var(--fs-sm);font-weight:700;color:var(--text-muted);margin:16px 0 8px;">Distribusi Pengeluaran per Kategori (Bulan Ini)</div>
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <canvas id="statikPieCanvas" style="width:130px;height:130px;flex:none;"></canvas>
           <div id="statikPieLegend" style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:5px;"></div>
@@ -2104,8 +2358,8 @@
 
       <!-- LAPORAN PER KATEGORI (F14) -->
       <div style="margin-top:24px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
-        <div style="font-size:0.95rem;font-weight:800;color:var(--text);">Laporan Per Kategori</div>
-        <p style="font-size:0.72rem;color:var(--text-muted);margin:4px 0 10px;">Total nominal &amp; jumlah transaksi per kategori. Klik kategori untuk membuka detail transaksinya.</p>
+        <div style="font-size: var(--fs-md);font-weight:800;color:var(--text);">Laporan Per Kategori</div>
+        <p style="font-size: var(--fs-sm);color:var(--text-muted);margin:4px 0 10px;">Total nominal &amp; jumlah transaksi per kategori. Klik kategori untuk membuka detail transaksinya.</p>
         <div id="lkPeriodChips" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
           <button class="filter-chip active" data-lkperiod="bulan_ini" onclick="skSetLaporanKategoriPeriod('bulan_ini')">Bulan Ini</button>
           <button class="filter-chip" data-lkperiod="bulan_lalu" onclick="skSetLaporanKategoriPeriod('bulan_lalu')">Bulan Lalu</button>
@@ -2115,341 +2369,210 @@
         <div id="lkDetailBox"></div>
       </div>
 
-      <!-- SETOR MASSAL SECTION -->
-      <div style="margin-top:24px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
-        <div class="section-title" style="margin-bottom:4px;color:var(--status-setor-text);">
-          Setor Dana Bank ke Admin Kopontren
-        </div>
-        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;">
-          Setorkan semua transaksi bank yang berstatus "Siap Disetor". Otomatis dibuatkan Berita Acara resmi dengan tanda tangan digital SHA-256.
-          <strong>Kas Tunai tidak termasuk</strong> — gunakan bagian di bawahnya.
-        </p>
-        <button class="btn btn-setor" onclick="skKonfirmasiSetorMassal()">
-          Setor Semua Dana Bank (<span id="setorMassalNominal">Rp 0</span>)
-        </button>
-      </div>
-
-      <!-- SERAH KAS TUNAI SECTION (v1.4.0) -->
-      <div style="margin-top:16px;padding:16px;background:var(--gold-light);border:1px dashed var(--gold);border-radius:var(--r-lg);">
-        <div class="section-title" style="margin-bottom:4px;color:var(--gold-dark);">
-          Serahkan Kas Tunai (Fisik) ke Kasir/Admin
-        </div>
-        <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;">
-          Khusus uang <strong>fisik</strong> di dompet (rekening virtual "Kas Tunai"). Setelah diserahkan, status berubah menjadi "Aman di Admin"
-          dan dibuatkan <strong>Berita Acara Serah Tunai</strong> yang bisa langsung di-share ke WhatsApp Kasir.
-        </p>
-        <button class="btn btn-setor" onclick="skKonfirmasiSerahKas()">
-          Serahkan Kas Tunai (<span id="serahKasNominal">Rp 0</span>)
-        </button>
-      </div>
     </section>
 
     <!-- ==================== VIEW 4: PENGATURAN & LAINNYA ==================== -->
+    <!-- v1.5 audit: dikelompokkan per tujuan agar mudah dicari; aksi berbahaya dipisah di "Zona Hati-hati" -->
     <section class="view-content" id="viewPengaturan">
-      <div class="section-head" style="margin-bottom:14px;">
-        <div class="section-title">
-          <span class="section-pill"></span>
-          Pengaturan &amp; Fitur Lainnya
-        </div>
+      <div class="page-head">
+        <h2 class="page-title">Pengaturan</h2>
+        <p class="page-sub">Kelola data, keamanan, dan tampilan aplikasi.</p>
       </div>
 
       <div class="setting-list">
-        <!-- REKONSILIASI BANK -->
-        <div class="setting-card" onclick="skBukaModalRekonsiliasi()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:var(--gold-light);color:var(--gold-dark);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+
+        <div class="setting-group">
+          <div class="setting-group-title">Data Transaksi</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skBukaModalKategori()">
+              <div class="setting-info">
+                <div class="setting-icon ic-gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg></div>
+                <div class="setting-text"><strong>Kategori Transaksi</strong><small>Kelola kategori pemasukan &amp; pengeluaran</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
-            <div class="setting-text">
-              <strong>Rekonsiliasi Saldo Bank</strong>
-              <small>Cocokkan saldo m-Banking asli dengan saldo aplikasi</small>
+            <div class="setting-card" onclick="skBukaModalRekening()">
+              <div class="setting-info">
+                <div class="setting-icon ic-gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                <div class="setting-text"><strong>Rekening Bank &amp; E-Wallet</strong><small>49 pilihan bank &amp; e-wallet, bisa ditambah/dihapus</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="setting-card" onclick="skBukaAnggaran()">
+              <div class="setting-info">
+                <div class="setting-icon ic-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 11h8"/></svg></div>
+                <div class="setting-text"><strong>Anggaran Bulanan</strong><small id="settingAnggaranDesc">Batas nominal per kategori tiap bulan</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="setting-card" onclick="skBukaTagihanBerulang()">
+              <div class="setting-info">
+                <div class="setting-icon ic-rose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></div>
+                <div class="setting-text"><strong>Tagihan Berulang</strong><small id="settingTagihanDesc">Tagihan rutin tercatat otomatis tiap bulan</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="setting-card" onclick="skBukaSimulasiWhatIf()">
+              <div class="setting-info">
+                <div class="setting-icon ic-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
+                <div class="setting-text"><strong>Simulasi What-If</strong><small>Lihat dampak transaksi ke saldo sebelum dicatat</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
           </div>
-          <span>→</span>
         </div>
 
-        <!-- F1: KUSTOMISASI WARNA TEMA -->
-        <div class="setting-card" onclick="skBukaModalWarna()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#F5F3FF;color:#6D28D9;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        <div class="setting-group">
+          <div class="setting-group-title">Cocokkan dengan Bank</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skBukaModalRekonsiliasi()">
+              <div class="setting-info">
+                <div class="setting-icon ic-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <div class="setting-text"><strong>Rekonsiliasi Saldo Bank</strong><small>Cocokkan saldo m-Banking dengan saldo aplikasi</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
-            <div class="setting-text">
-              <strong>Warna Tema Aplikasi</strong>
-              <small id="accentCurrentLabel">Emerald (Default)</small>
+            <div class="setting-card sk-settings-card-gated" onclick="skBukaModalMutasiBank()">
+              <div class="setting-info">
+                <div class="setting-icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+                <div class="setting-text"><strong>Impor Mutasi Bank (CSV)</strong><small>Tandai otomatis transaksi yang sudah masuk rekening</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
           </div>
-          <span>→</span>
         </div>
 
-        <!-- F7: SIMULASI WHAT-IF -->
-        <div class="setting-card" onclick="skBukaSimulasiWhatIf()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#FEF3C7;color:#92400E;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+        <div class="setting-group">
+          <div class="setting-group-title">Sinkron &amp; Cadangan</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skBukaSyncSettings()">
+              <div class="setting-info">
+                <div class="setting-icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+                <div class="setting-text"><strong>Sinkronisasi Google Sheets</strong><small id="settingSyncDesc">Simpan otomatis ke spreadsheet online</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
-            <div class="setting-text">
-              <strong>Simulasi What-If</strong>
-              <small>Hitung dampak transaksi ke saldo &amp; anggaran sebelum dicatat</small>
+            <div class="setting-card" onclick="skBukaRiwayatSync()">
+              <div class="setting-info">
+                <div class="setting-icon ic-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+                <div class="setting-text"><strong>Riwayat Sinkronisasi</strong><small id="settingRiwayatSyncDesc">Log kirim &amp; terima Google Sheets</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
+            <div class="setting-card" onclick="skDownloadBackupJSON()">
+              <div class="setting-info">
+                <div class="setting-icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+                <div class="setting-text">
+                  <strong>Cadangkan Data</strong>
+                  <small id="settingBackupDesc">Simpan file cadangan (JSON) ke HP</small>
+                  <small id="backupLastInfo" class="setting-meta">Belum pernah backup</small>
+                </div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <button type="button" class="setting-subaction" onclick="skKirimBackupKeWA()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Kirim cadangan via WhatsApp
+            </button>
+            <div class="setting-card" onclick="skPilihFileRestore()">
+              <div class="setting-info">
+                <div class="setting-icon ic-gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+                <div class="setting-text"><strong>Pulihkan Data</strong><small>Muat data dari file cadangan sebelumnya</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="skHandleRestoreFile(event)">
           </div>
-          <span>→</span>
         </div>
 
-        <!-- F9: REKONSILIASI OTOMATIS DARI MUTASI BANK -->
-        <div class="setting-card sk-settings-card-gated" onclick="skBukaModalMutasiBank()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#E0F2FE;color:#0369A1;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <div class="setting-group">
+          <div class="setting-group-title">Keamanan &amp; Pengguna</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skBukaPinModal()">
+              <div class="setting-info">
+                <div class="setting-icon ic-red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="12" y1="15" x2="12" y2="17"/></svg></div>
+                <div class="setting-text"><strong>PIN Buka Aplikasi</strong><small id="pinLockDesc">NONAKTIF — ketuk untuk atur PIN 6 digit</small></div>
+              </div>
+              <span class="setting-state" id="pinLockState">○</span>
             </div>
-            <div class="setting-text">
-              <strong>Rekonsiliasi Otomatis Mutasi Bank</strong>
-              <small>Import CSV mutasi → tandai transaksi yang sudah masuk rekening</small>
+            <div class="setting-card sk-settings-card-gated" onclick="skToggleAuditMode()">
+              <div class="setting-info">
+                <div class="setting-icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                <div class="setting-text"><strong>Mode Audit (Hanya Baca)</strong><small id="auditModeDesc">NONAKTIF — ketuk untuk mengaktifkan (perlu PIN audit)</small></div>
+              </div>
+              <span class="setting-state" id="auditModeState">○</span>
+            </div>
+            <div class="setting-card sk-settings-card-gated" onclick="skBukaManajemenPengguna()">
+              <div class="setting-info">
+                <div class="setting-icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <div class="setting-text"><strong>Pengguna &amp; Peran</strong><small id="settingPenggunaDesc">Admin, Bendahara &amp; Auditor</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="setting-card sk-settings-card-gated" id="cardGantiPengguna" style="display:none;" onclick="skGantiPengguna()">
+              <div class="setting-info">
+                <div class="setting-icon ic-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+                <div class="setting-text"><strong>Ganti Pengguna</strong><small>Kunci aplikasi &amp; masuk dengan PIN lain</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+            </div>
+            <div class="setting-card" onclick="skBukaModalAuditLog()">
+              <div class="setting-info">
+                <div class="setting-icon ic-gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                <div class="setting-text"><strong>Jejak Perubahan</strong><small>Catatan setiap simpan, edit, hapus &amp; ubah status</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
           </div>
-          <span>→</span>
         </div>
 
-        <!-- GOOGLE SHEETS SYNC -->
-        <div class="setting-card" onclick="skBukaSyncSettings()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#E0F2FE;color:#0369A1;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><polyline points="12 6 12 12 14 14"/></svg>
+        <div class="setting-group">
+          <div class="setting-group-title">Tampilan &amp; Bantuan</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skBukaModalWarna()">
+              <div class="setting-info">
+                <div class="setting-icon ic-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="setting-text"><strong>Warna Tema</strong><small id="accentCurrentLabel">Emerald (Default)</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
-            <div class="setting-text">
-              <strong>Sinkronisasi Google Sheets</strong>
-              <small id="settingSyncDesc">Simpan otomatis ke spreadsheet online</small>
+            <div class="setting-card" onclick="window.open('./PANDUAN-SEKAT-KAS.html', '_blank')">
+              <div class="setting-info">
+                <div class="setting-icon ic-gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <div class="setting-text"><strong>Buku Panduan</strong><small>Alur dana &amp; cara pakai aplikasi</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><polyline points="8 7 17 7 17 16"/></svg>
+            </div>
+            <div class="setting-card" onclick="skCekPembaruanManual()">
+              <div class="setting-info">
+                <div class="setting-icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+                <div class="setting-text"><strong>Cek Pembaruan</strong><small id="updateCheckDesc">Versi saat ini: v1.1.0</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
           </div>
-          <span>→</span>
         </div>
 
-        <!-- KATEGORI TRANSAKSI -->
-        <div class="setting-card" onclick="skBukaModalKategori()">
-          <div class="setting-info">
-            <div class="setting-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+        <div class="setting-group danger">
+          <div class="setting-group-title">Zona Hati-hati</div>
+          <div class="setting-group-body">
+            <div class="setting-card" onclick="skKonfirmasiMigrasiResmi()">
+              <div class="setting-info">
+                <div class="setting-icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></div>
+                <div class="setting-text"><strong>Migrasi ke Rekening Resmi</strong><small>Serahkan seluruh saldo saat rekening resmi Kopontren siap</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
-            <div class="setting-text">
-              <strong>Kategori Transaksi</strong>
-              <small>Tambah / kelola kategori pemasukan &amp; pengeluaran</small>
+            <div class="setting-card" onclick="skKonfirmasiResetAll()">
+              <div class="setting-info">
+                <div class="setting-icon ic-red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></div>
+                <div class="setting-text"><strong class="text-danger">Kosongkan Semua Data</strong><small>Hapus permanen seluruh catatan di HP ini</small></div>
+              </div>
+              <svg class="setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </div>
           </div>
-          <span>→</span>
         </div>
 
-        <!-- DAFTAR REKENING BANK -->
-        <div class="setting-card" onclick="skBukaModalRekening()">
-          <div class="setting-info">
-            <div class="setting-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Daftar Rekening Bank &amp; E-Wallet</strong>
-              <small>Bank &amp; e-wallet lengkap (49 pilihan) — bisa ditambah/dihapus</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- ANGGARAN BULANAN -->
-        <div class="setting-card" onclick="skBukaAnggaran()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#FEF3C7;color:#B45309;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 11h8"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Anggaran Bulanan</strong>
-              <small id="settingAnggaranDesc">Batas nominal per kategori tiap bulan</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- TAGIHAN BERULANG -->
-        <div class="setting-card" onclick="skBukaTagihanBerulang()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#FCE7F3;color:#BE185D;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Tagihan Berulang</strong>
-              <small id="settingTagihanDesc">Tagihan rutin tercatat otomatis tiap bulan</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- RIWAYAT SINKRONISASI -->
-        <div class="setting-card" onclick="skBukaRiwayatSync()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#F3E8FF;color:#7E22CE;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Riwayat Sinkronisasi</strong>
-              <small id="settingRiwayatSyncDesc">Log aktivitas kirim &amp; terima Google Sheets</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- BACKUP JSON -->
-        <div class="setting-card" onclick="skDownloadBackupJSON()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#D1FAE5;color:#065F46;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Cadangkan Data (Backup JSON)</strong>
-              <small id="settingBackupDesc">Simpan file cadangan ke memori HP</small>
-              <small id="backupLastInfo" style="display:block;font-size:0.66rem;margin-top:2px;">Belum pernah backup</small>
-            </div>
-          </div>
-          <span>↓</span>
-        </div>
-        <button class="btn btn-secondary" style="width:calc(100% - 28px);margin:0 14px 10px;" onclick="skKirimBackupKeWA()">Kirim Backup via WhatsApp</button>
-
-        <!-- RESTORE JSON -->
-        <div class="setting-card" onclick="skPilihFileRestore()">
-          <div class="setting-info">
-            <div class="setting-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Pulihkan Data (Restore JSON)</strong>
-              <small>Muat data dari file cadangan sebelumnya</small>
-            </div>
-          </div>
-          <span>↑</span>
-        </div>
-        <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="skHandleRestoreFile(event)">
-
-        <!-- LOG PERUBAHAN & AUDIT TRAIL -->
-        <div class="setting-card" onclick="skBukaModalAuditLog()">
-          <div class="setting-info">
-            <div class="setting-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Catatan Riwayat Audit (Change Log)</strong>
-              <small>Jejak setiap simpan, edit, hapus &amp; perubahan status</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- CEK PEMBARUAN APLIKASI -->
-        <div class="setting-card" onclick="skCekPembaruanManual()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#E0F2FE;color:#0369A1;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Cek Pembaruan Aplikasi</strong>
-              <small id="updateCheckDesc">Versi saat ini: v1.1.0</small>
-            </div>
-          </div>
-          <span>↻</span>
-        </div>
-
-        <!-- MODE AUDIT (READ-ONLY) -->
-        <div class="setting-card sk-settings-card-gated" onclick="skToggleAuditMode()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:var(--status-setor-bg);color:var(--status-setor-text);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Mode Audit (Read-Only)</strong>
-              <small id="auditModeDesc">NONAKTIF — klik untuk mengaktifkan (PIN 1234)</small>
-            </div>
-          </div>
-          <span id="auditModeState">○</span>
-        </div>
-
-        <!-- PIN BUKA APLIKASI -->
-        <div class="setting-card" onclick="skBukaPinModal()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#FEE2E2;color:#B91C1C;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>PIN Buka Aplikasi</strong>
-              <small id="pinLockDesc">NONAKTIF — klik untuk atur PIN 6 digit</small>
-            </div>
-          </div>
-          <span id="pinLockState">○</span>
-        </div>
-
-        <!-- MANAJEMEN PENGGUNA & ROLE (F12) -->
-        <div class="setting-card sk-settings-card-gated" onclick="skBukaManajemenPengguna()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#E0E7FF;color:#4338CA;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Manajemen Pengguna &amp; Role</strong>
-              <small id="settingPenggunaDesc">Admin, Bendahara &amp; Auditor</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- GANTI PENGGUNA (F12) -->
-        <div class="setting-card sk-settings-card-gated" id="cardGantiPengguna" style="display:none;" onclick="skGantiPengguna()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:#F3E8FF;color:#7E22CE;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Ganti Pengguna</strong>
-              <small>Kunci aplikasi &amp; masuk dengan PIN pengguna lain</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- PANDUAN PENGGUNA -->
-        <div class="setting-card" onclick="window.open('./PANDUAN-SEKAT-KAS.html', '_blank')">
-          <div class="setting-info">
-            <div class="setting-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Buku Panduan Aplikasi</strong>
-              <small>Petunjuk lengkap alur dana &amp; cara penggunaan</small>
-            </div>
-          </div>
-          <span>↗</span>
-        </div>
-
-        <!-- MIGRASI KE REKENING RESMI -->
-        <div class="setting-card" onclick="skKonfirmasiMigrasiResmi()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:var(--primary-light);color:var(--primary-dark);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong>Migrasi ke Rekening Resmi Kopontren</strong>
-              <small>Saat rekening resmi sudah jadi, serahkan seluruh saldo</small>
-            </div>
-          </div>
-          <span>→</span>
-        </div>
-
-        <!-- RESET DATA -->
-        <div class="setting-card" onclick="skKonfirmasiResetAll()">
-          <div class="setting-info">
-            <div class="setting-icon" style="background:var(--danger-bg);color:var(--danger-text);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-            </div>
-            <div class="setting-text">
-              <strong style="color:var(--danger);">Kosongkan Semua Data</strong>
-              <small>Hapus seluruh catatan transaksi lokal</small>
-            </div>
-          </div>
-          <span>✕</span>
-        </div>
       </div>
     </section>
 
@@ -2501,7 +2624,7 @@
           <div class="modal-title" id="formModalTitle">Catat Dana Masuk</div>
           <div class="modal-subtitle" id="formModalSub">Masukkan rincian pergerakan rekening</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('formModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('formModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <form id="trxForm" onsubmit="skHandleFormSubmit(event)">
@@ -2515,26 +2638,18 @@
             <span class="rp-prefix" id="formJumlahPrefix">Rp</span>
             <input type="text" inputmode="numeric" class="form-control" id="formJumlah" placeholder="0" required oninput="skHandleRupiahInput(this)">
           </div>
-          <button type="button" onclick="skBukaKalkulator()" style="margin-top:8px;width:100%;padding:8px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:var(--r-md);font-size:0.75rem;font-weight:700;color:var(--text-muted);cursor:pointer;">
-            🧮 Buka Kalkulator
+          <button type="button" class="calc-link" onclick="skBukaKalkulator()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+            Hitung dulu di kalkulator
           </button>
         </div>
 
-        <!-- F8: MATA UANG & KURS -->
-        <div class="form-row form-group">
-          <div>
-            <label class="form-label">Mata Uang</label>
-            <select class="form-control" id="formMataUang" onchange="skHandleMataUangChange()">
-              <option value="IDR">IDR — Rupiah</option>
-              <option value="USD">USD — Dolar AS</option>
-              <option value="SGD">SGD — Dolar Singapura</option>
-              <option value="MYR">MYR — Ringgit</option>
-              <option value="SAR">SAR — Riyal Saudi</option>
-            </select>
-          </div>
-          <div id="kursField" style="display:none;">
-            <label class="form-label">Kurs ke Rupiah</label>
-            <input type="text" inputmode="numeric" class="form-control" id="formKurs" placeholder="15600" oninput="skHandleRupiahInput(this)">
+        <!-- TOGGLE KOPONTREN VS PRIBADI -->
+        <div class="form-group">
+          <label class="form-label">Uang Siapa?</label>
+          <div class="toggle-pill">
+            <button type="button" class="toggle-pill-btn active kopontren" id="btnPillKopontren" onclick="skSetFormType(true)">Dana Kopontren</button>
+            <button type="button" class="toggle-pill-btn pribadi" id="btnPillPribadi" onclick="skSetFormType(false)">Pribadi Developer</button>
           </div>
         </div>
 
@@ -2557,39 +2672,32 @@
         </div>
 
         <!-- KATEGORI & REKENING -->
-        <div class="form-row form-group">
-          <div>
-            <label class="form-label">Kategori</label>
-            <select class="form-control" id="formKategori" required></select>
+        <div class="form-group">
+          <div class="form-row">
+            <div>
+              <label class="form-label" for="formKategori">Kategori</label>
+              <select class="form-control" id="formKategori" required></select>
+            </div>
+            <div>
+              <label class="form-label" for="formRekening">Masuk ke Rekening</label>
+              <select class="form-control" id="formRekening" required></select>
+            </div>
           </div>
-          <div>
-            <label class="form-label">Rekening (Bank / Kas Tunai)</label>
-            <select class="form-control" id="formRekening" required></select>
-          </div>
+          <small class="form-hint">Pilih <b>Kas Tunai</b> bila uangnya cash di tangan, bukan transfer.</small>
         </div>
 
-        <small style="display:block;font-size:0.68rem;color:var(--text-muted);margin-top:6px;">💵 "Kas Tunai" = uang cash fisik di dompet — pilih saat menerima penjualan tunai / uang langsung.</small>
         <!-- KETERANGAN TAMBAHAN -->
         <div class="form-group">
           <label class="form-label">Keterangan / Catatan</label>
           <input type="text" class="form-control" id="formKeterangan" placeholder="Contoh: Transfer via m-BCA jam 14:30" maxlength="200" oninput="skUpdateCharCounter(this)">
-          <small id="keteranganCounter" style="display:block;font-size:0.68rem;color:var(--text-muted);margin-top:3px;text-align:right;">0/200</small>
-        </div>
-
-        <!-- TOGGLE KOPONTREN VS PRIBADI -->
-        <div class="form-group">
-          <label class="form-label">Kepemilikan Dana</label>
-          <div class="toggle-pill">
-            <button type="button" class="toggle-pill-btn active kopontren" id="btnPillKopontren" onclick="skSetFormType(true)">Dana Kopontren</button>
-            <button type="button" class="toggle-pill-btn pribadi" id="btnPillPribadi" onclick="skSetFormType(false)">Pribadi Developer</button>
-          </div>
+          <small id="keteranganCounter" style="display:block;font-size: var(--fs-xs);color:var(--text-muted);margin-top:3px;text-align:right;">0/200</small>
         </div>
 
         <!-- F6: LAMPIRAN MULTIPLE (backward-compatible dengan buktiFoto lama) -->
         <div class="form-group">
           <label class="form-label" id="fotoLabel">Lampiran Foto / Dokumen (Maks. 3 File, Opsional)</label>
           <input type="file" id="formBuktiFoto" accept="image/*" multiple class="form-control" onchange="skHandleFotoUpload(event)">
-          <small id="fotoHelpText" style="display:block;font-size:0.68rem;color:var(--text-muted);margin-top:3px;">
+          <small id="fotoHelpText" style="display:block;font-size: var(--fs-xs);color:var(--text-muted);margin-top:3px;">
             Wajib minimal 1 lampiran untuk transaksi di atas Rp 1.000.000. Setiap file dikompres otomatis &lt; 500 KB.
           </small>
           <div id="fotoPreviewBox" style="display:none;margin-top:8px;">
@@ -2598,10 +2706,33 @@
           </div>
         </div>
 
+        <!-- F8: MATA UANG & KURS (jarang dipakai, dilipat) -->
+        <details class="form-more" id="formMoreOpts">
+          <summary>Transaksi mata uang asing?</summary>
+          <div class="form-row form-group" style="margin-top:10px;">
+            <div>
+              <label class="form-label" for="formMataUang">Mata Uang</label>
+              <select class="form-control" id="formMataUang" onchange="skHandleMataUangChange()">
+                <option value="IDR">IDR — Rupiah</option>
+                <option value="USD">USD — Dolar AS</option>
+                <option value="SGD">SGD — Dolar Singapura</option>
+                <option value="MYR">MYR — Ringgit</option>
+                <option value="SAR">SAR — Riyal Saudi</option>
+              </select>
+            </div>
+            <div id="kursField" style="display:none;">
+              <label class="form-label" for="formKurs">Kurs ke Rupiah</label>
+              <input type="text" inputmode="numeric" class="form-control" id="formKurs" placeholder="15600" oninput="skHandleRupiahInput(this)">
+            </div>
+          </div>
+        </details>
+
         <!-- TOMBOL SIMPAN -->
-        <button type="submit" class="btn btn-primary" id="btnSimpanTrx" style="margin-top:16px;">
-          Simpan Transaksi
-        </button>
+        <div class="form-submit-bar">
+          <button type="submit" class="btn btn-primary" id="btnSimpanTrx">
+            Simpan Transaksi
+          </button>
+        </div>
       </form>
     </div>
   </div>
@@ -2611,18 +2742,18 @@
     <div style="width:80px;height:80px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     </div>
-    <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:6px;">Masukkan PIN</h2>
-    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:20px;text-align:center;max-width:260px;">
+    <h2 style="font-size: var(--fs-xl);font-weight:800;margin-bottom:6px;">Masukkan PIN</h2>
+    <p style="font-size: var(--fs-md);color:var(--text-muted);margin-bottom:20px;text-align:center;max-width:260px;">
       Aplikasi terkunci. Masukkan PIN 6 digit untuk membuka buku kas.
     </p>
-    <small id="pinUserHint" style="display:none;font-size:0.72rem;color:var(--primary-dark);margin-bottom:12px;font-weight:700;text-align:center;"></small>
+    <small id="pinUserHint" style="display:none;font-size: var(--fs-sm);color:var(--primary-dark);margin-bottom:12px;font-weight:700;text-align:center;"></small>
     <input type="password" inputmode="numeric" maxlength="6" id="pinInput"
-      style="width:230px;text-align:center;font-size:1.6rem;letter-spacing:10px;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--surface-alt);color:var(--text);font-family:monospace;"
+      style="width:230px;text-align:center;font-size: var(--fs-hero);letter-spacing:10px;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--surface-alt);color:var(--text);font-family:monospace;"
       oninput="skHandlePinInput(this)">
-    <div id="pinLockedMsg" style="display:none;margin-top:16px;font-size:0.8rem;color:var(--danger);font-weight:700;text-align:center;">
+    <div id="pinLockedMsg" style="display:none;margin-top:16px;font-size: var(--fs-md);color:var(--danger);font-weight:700;text-align:center;">
       Terlalu banyak PIN salah.<br>Aplikasi terkunci <span id="pinLockCountdown">300 detik</span> lagi.
     </div>
-    <p id="pinErrorMsg" style="font-size:0.75rem;color:var(--danger);margin-top:12px;display:none;"></p>
+    <p id="pinErrorMsg" style="font-size: var(--fs-sm);color:var(--danger);margin-top:12px;display:none;"></p>
   </div>
 
   <!-- MODAL PENGATURAN PIN -->
@@ -2634,7 +2765,7 @@
           <div class="modal-title">PIN Buka Aplikasi</div>
           <div class="modal-subtitle">Lindungi buku kas dari penglihatan orang lain</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('pinModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('pinModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div style="padding:4px 4px 0;">
         <div class="form-group">
@@ -2660,12 +2791,12 @@
           <div class="modal-title">Rincian Transaksi</div>
           <div class="modal-subtitle" id="detailTrxId">ID: -</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('detailModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('detailModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="detail-hero">
         <div class="detail-amount" id="detailAmount">Rp 0</div>
-        <div id="detailMataUangRow" style="display:none;margin-top:6px;font-size:0.72rem;color:var(--text-muted);text-align:center;font-weight:700;"></div>
+        <div id="detailMataUangRow" style="display:none;margin-top:6px;font-size: var(--fs-sm);color:var(--text-muted);text-align:center;font-weight:700;"></div>
         <div id="detailStatusBadgeRow"></div>
       </div>
 
@@ -2699,13 +2830,13 @@
           <div class="modal-title">Pengguna &amp; Role</div>
           <div class="modal-subtitle">Admin = akses penuh · Bendahara = hanya mencatat transaksi · Auditor = lihat saja (read-only)</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('penggunaModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('penggunaModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div id="penggunaListContainer" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
 
       <div style="border-top:1px solid var(--border);padding-top:12px;">
-        <div style="font-size:0.8rem;font-weight:800;color:var(--text);margin-bottom:8px;">+ Tambah Pengguna</div>
+        <div style="font-size: var(--fs-md);font-weight:800;color:var(--text);margin-bottom:8px;">+ Tambah Pengguna</div>
         <div class="form-group" style="margin-bottom:8px;">
           <label class="form-label">Nama Pengguna</label>
           <input id="userNamaInput" class="form-control" maxlength="24" placeholder="mis. Ibu Aminah" autocomplete="off">
@@ -2738,7 +2869,7 @@
           <div class="modal-title">Pilih Warna Tema</div>
           <div class="modal-subtitle">Kustomisasi tampilan aplikasi (tersimpan otomatis)</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('accentModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('accentModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="accentListContainer" style="display:flex;flex-direction:column;gap:10px;">
         <div class="accent-option" data-accent-key="emerald" style="background:#059669;" onclick="skPilihAccent('emerald')"><span>Emerald</span><span id="accentCheck-emerald">✓</span></div>
@@ -2759,12 +2890,12 @@
           <div class="modal-title">Catatan Cepat</div>
           <div class="modal-subtitle">Reminder sederhana — bisa dikonversi ke transaksi kapan saja</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('noteModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('noteModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div style="padding:4px 4px 0;">
         <textarea class="form-control" id="noteTextInput" rows="3" maxlength="200" oninput="skUpdateNoteCounter(this)" placeholder="Contoh: Beli sterofoam + es untuk stok madu (± Rp 150.000)"></textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-          <small id="noteCounter" style="font-size:0.68rem;color:var(--text-muted);">0/200</small>
+          <small id="noteCounter" style="font-size: var(--fs-xs);color:var(--text-muted);">0/200</small>
           <button class="btn btn-primary" onclick="skSimpanCatatan()">Simpan Catatan</button>
         </div>
       </div>
@@ -2780,7 +2911,7 @@
           <div class="modal-title">Pencarian Global</div>
           <div class="modal-subtitle">Cari transaksi, kategori, atau fitur aplikasi</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('globalSearchModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('globalSearchModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="search-box">
         <span class="search-icon">
@@ -2801,7 +2932,7 @@
           <div class="modal-title">Kalkulator</div>
           <div class="modal-subtitle">Hasilnya bisa langsung dipakai ke kolom nominal</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('kalkModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('kalkModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="kalk-display" id="kalkDisplay">0</div>
       <div class="kalk-grid">
@@ -2839,7 +2970,7 @@
           <div class="modal-title">Simulasi What-If</div>
           <div class="modal-subtitle">Hitung dampak transaksi sebelum benar-benar dicatat</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('whatIfModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('whatIfModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="form-group">
         <label class="form-label">Jenis Simulasi</label>
@@ -2872,12 +3003,12 @@
           <div class="modal-title">Rekonsiliasi Otomatis Mutasi Bank</div>
           <div class="modal-subtitle">Import CSV mutasi rekening → transaksi "Menunggu Transfer" yang cocok otomatis ditandai Sudah Cair</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('mutasiModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('mutasiModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="form-group">
         <label class="form-label">File Mutasi Bank (CSV / TXT export m-Banking)</label>
         <input type="file" id="mutasiFileInput" accept=".csv,.txt,text/csv,text/plain" class="form-control" onchange="skHandleMutasiFile(event)">
-        <small style="display:block;font-size:0.68rem;color:var(--text-muted);margin-top:3px;">
+        <small style="display:block;font-size: var(--fs-xs);color:var(--text-muted);margin-top:3px;">
           Format fleksibel: mendeteksi pemisah (koma/titik koma/tab), tanggal (dd/mm/yyyy, yyyy-mm-dd), dan kolom nominal/debet-kredit.
         </small>
       </div>
@@ -2898,7 +3029,7 @@
           <div class="modal-title">Rekonsiliasi Bank</div>
           <div class="modal-subtitle">Cocokkan saldo m-Banking asli dengan aplikasi</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('rekonModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('rekonModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="rekon-box">
@@ -2936,7 +3067,7 @@
           <div class="modal-title">Sinkronisasi Google Sheets</div>
           <div class="modal-subtitle">Setup terpisah sheet "Sekat Kas Kopontren"</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('syncModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('syncModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="form-group">
@@ -2954,7 +3085,7 @@
         <input type="text" class="form-control" id="syncDeviceInput" readonly style="background:var(--surface-alt);font-family:monospace;">
       </div>
 
-      <div style="background:var(--gold-light);border-radius:var(--r-md);padding:10px 12px;font-size:0.72rem;color:var(--gold-dark);margin-bottom:14px;line-height:1.45;">
+      <div style="background:var(--gold-light);border-radius:var(--r-md);padding:10px 12px;font-size: var(--fs-sm);color:var(--gold-dark);margin-bottom:14px;line-height:1.45;">
         <strong>Cara setup:</strong> Pasang script Apps Script baru untuk spreadsheet <em>Sekat Kas Kopontren</em>. Setiap simpan, edit, cairkan, dan setor akan langsung terkirim otomatis ke Google Sheets.
       </div>
 
@@ -2982,7 +3113,7 @@
           <div class="modal-title">Kelola Kategori Transaksi</div>
           <div class="modal-subtitle">Tambah atau hapus kategori kustom</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('kategoriModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('kategoriModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="form-row form-group">
@@ -3008,7 +3139,7 @@
           <div class="modal-title">Kelola Rekening Bank</div>
           <div class="modal-subtitle">Daftar bank, dompet digital &amp; Kas Tunai (dompet fisik)</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('rekeningModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('rekeningModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div style="display:flex;gap:8px;margin-bottom:14px;">
@@ -3030,7 +3161,7 @@
           <div class="modal-title">Transfer Antar Rekening</div>
           <div class="modal-subtitle">Pindahkan saldo antar bank / e-wallet Kopontren</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('transferModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('transferModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="form-group">
@@ -3053,7 +3184,7 @@
         <input type="text" class="form-control" id="transferKeteranganInput" maxlength="100" placeholder="cth: jemput kas, saldo jeda">
       </div>
 
-      <div style="background:var(--gold-light);border-radius:var(--r-md);padding:10px 12px;font-size:0.72rem;color:var(--gold-dark);margin-bottom:14px;line-height:1.45;">
+      <div style="background:var(--gold-light);border-radius:var(--r-md);padding:10px 12px;font-size: var(--fs-sm);color:var(--gold-dark);margin-bottom:14px;line-height:1.45;">
         <strong>Catatan:</strong> Transfer membuat dua catatan terhubung (keluar dari asal + masuk ke tujuan). Saldo total Kopontren tidak berubah.
       </div>
 
@@ -3072,7 +3203,7 @@
           <div class="modal-title">Anggaran Bulanan</div>
           <div class="modal-subtitle">Batas nominal per kategori untuk bulan berjalan</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('anggaranModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('anggaranModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div id="anggaranRowsContainer" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:14px;"></div>
@@ -3092,7 +3223,7 @@
           <div class="modal-title">Tagihan Berulang</div>
           <div class="modal-subtitle">Tagihan rutin tercatat otomatis tiap bulan</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('tagihanBerulangModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('tagihanBerulangModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div class="form-group">
@@ -3112,7 +3243,7 @@
 
       <div style="display:grid;grid-template-columns:1fr auto;gap:9px;margin-bottom:14px;align-items:center;">
         <button class="btn btn-secondary" onclick="skTambahTagihanBerulang()">+ Tambahkan Tagihan</button>
-        <button class="btn btn-secondary" style="white-space:nowrap;padding:10px 12px;font-size:0.8rem;" onclick="skNotifikasiTagihanBerulang()">Ingatkan 🔔</button>
+        <button class="btn btn-secondary" style="white-space:nowrap;padding:10px 12px;font-size: var(--fs-md);" onclick="skNotifikasiTagihanBerulang()">Ingatkan 🔔</button>
       </div>
 
       <div class="form-label">Daftar Tagihan:</div>
@@ -3129,7 +3260,7 @@
           <div class="modal-title">Riwayat Sinkronisasi</div>
           <div class="modal-subtitle">Log aktivitas kirim &amp; terima Google Sheets (50 terakhir)</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('riwayatSyncModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('riwayatSyncModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <div id="riwayatSyncList" style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;margin-bottom:14px;"></div>
@@ -3147,18 +3278,18 @@
           <div class="modal-title">Kirim via WhatsApp</div>
           <div class="modal-subtitle">Pilih aplikasi WhatsApp tujuan Anda</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('waModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('waModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
 
       <!-- v1.4.0: filter lingkup laporan WA (hanya tampil utk alur rekap laporan) -->
       <div id="waLapScopeRow" style="display:none;flex-direction:column;gap:6px;margin-bottom:14px;">
-        <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);letter-spacing:0.05em;">PILIH LINGKUP LAPORAN (daftar mutasi di bawah ikut menyesuaikan — "Belum Dilapor" = belum Aman di Admin):</div>
+        <div style="font-size: var(--fs-sm);font-weight:700;color:var(--text-muted);letter-spacing:0.05em;">PILIH LINGKUP LAPORAN (daftar mutasi di bawah ikut menyesuaikan — "Belum Dilapor" = belum Aman di Admin):</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" id="waScope_belum_lapor" onclick="skPilihScopeLaporan('belum_lapor')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--scope-bl);border-radius:8px;color:var(--scope-bl-text);font-weight:700;font-size:0.76rem;">Belum Dilapor</button>
-          <button type="button" id="waScope_lengkap" onclick="skPilihScopeLaporan('lengkap')" style="flex:1;min-width:72px;padding:9px 8px;background:var(--primary);border:1.5px solid var(--primary);border-radius:8px;color:#fff;font-weight:700;font-size:0.76rem;">Lengkap</button>
-          <button type="button" id="waScope_belum" onclick="skPilihScopeLaporan('belum')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-belum);border-radius:8px;color:var(--status-belum-text);font-weight:700;font-size:0.76rem;">Belum Cair</button>
-          <button type="button" id="waScope_cair" onclick="skPilihScopeLaporan('cair')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-cair);border-radius:8px;color:var(--status-cair-text);font-weight:700;font-size:0.76rem;">Siap Disetor</button>
-          <button type="button" id="waScope_setor" onclick="skPilihScopeLaporan('setor')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-setor);border-radius:8px;color:var(--status-setor-text);font-weight:700;font-size:0.76rem;">Sudah Setor</button>
+          <button type="button" id="waScope_belum_lapor" onclick="skPilihScopeLaporan('belum_lapor')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--scope-bl);border-radius:8px;color:var(--scope-bl-text);font-weight:700;font-size: var(--fs-sm);">Belum Dilapor</button>
+          <button type="button" id="waScope_lengkap" onclick="skPilihScopeLaporan('lengkap')" style="flex:1;min-width:72px;padding:9px 8px;background:var(--primary);border:1.5px solid var(--primary);border-radius:8px;color:#fff;font-weight:700;font-size: var(--fs-sm);">Lengkap</button>
+          <button type="button" id="waScope_belum" onclick="skPilihScopeLaporan('belum')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-belum);border-radius:8px;color:var(--status-belum-text);font-weight:700;font-size: var(--fs-sm);">Belum Cair</button>
+          <button type="button" id="waScope_cair" onclick="skPilihScopeLaporan('cair')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-cair);border-radius:8px;color:var(--status-cair-text);font-weight:700;font-size: var(--fs-sm);">Siap Disetor</button>
+          <button type="button" id="waScope_setor" onclick="skPilihScopeLaporan('setor')" style="flex:1;min-width:72px;padding:9px 8px;background:transparent;border:1.5px solid var(--status-setor);border-radius:8px;color:var(--status-setor-text);font-weight:700;font-size: var(--fs-sm);">Sudah Setor</button>
         </div>
       </div>
 
@@ -3168,7 +3299,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
           <div>
-            <strong style="display:block;font-size:0.88rem;">WhatsApp Biasa</strong>
+            <strong style="display:block;font-size: var(--fs-md);">WhatsApp Biasa</strong>
             <small style="color:var(--text-muted);">Buka aplikasi WhatsApp langsung dengan pesan terisi</small>
           </div>
         </div>
@@ -3178,7 +3309,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           </div>
           <div>
-            <strong style="display:block;font-size:0.88rem;">WhatsApp Business</strong>
+            <strong style="display:block;font-size: var(--fs-md);">WhatsApp Business</strong>
             <small style="color:var(--text-muted);">Buka lewat menu berbagi perangkat (Share Sheet)</small>
           </div>
         </div>
@@ -3188,14 +3319,14 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </div>
           <div>
-            <strong style="display:block;font-size:0.88rem;">Salin Teks ke Clipboard</strong>
+            <strong style="display:block;font-size: var(--fs-md);">Salin Teks ke Clipboard</strong>
             <small style="color:var(--text-muted);">Salin manual untuk ditempelkan ke obrolan mana saja</small>
           </div>
         </div>
       </div>
 
       <!-- v1.4.0: arsip bukti serah terima FISIS (hanya muncul di alur Serah Kas Tunai) -->
-      <button id="waDlSerahKasBtn" style="display:none;width:100%;margin-top:14px;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;color:var(--gold-dark);font-weight:700;font-size:0.85rem;flex-direction:column;gap:2px;" onclick="skUnduhBeritaAcaraSerahKas()">
+      <button id="waDlSerahKasBtn" style="display:none;width:100%;margin-top:14px;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--gold-light);border:1px solid var(--gold);border-radius:10px;color:var(--gold-dark);font-weight:700;font-size: var(--fs-md);flex-direction:column;gap:2px;" onclick="skUnduhBeritaAcaraSerahKas()">
         ⬇ Simpan Berita Acara sebagai File .txt
         <small style="color:var(--text-muted);font-weight:400;">berita-acara-serah-kas.txt — arsip bukti serah terima fisik</small>
       </button>
@@ -3209,7 +3340,7 @@
       <div class="modal-title" id="cfmTitle" style="margin-bottom:6px;">Yakin?</div>
       <div class="modal-subtitle" id="cfmDesc" style="margin-bottom:16px;line-height:1.5;">Keterangan konfirmasi.</div>
       <div id="cfmTypeWrap" style="display:none;margin-bottom:14px;">
-        <div id="cfmTypeLabel" style="font-size:0.72rem;font-weight:700;color:var(--text-muted);margin-bottom:5px;">Ketik untuk konfirmasi</div>
+        <div id="cfmTypeLabel" style="font-size: var(--fs-sm);font-weight:700;color:var(--text-muted);margin-bottom:5px;">Ketik untuk konfirmasi</div>
         <input type="text" class="form-control" id="cfmTypeInput" oninput="skCfmTypeCheck()" autocomplete="off">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -3228,9 +3359,9 @@
           <div class="modal-title">Log Perubahan (Audit Trail)</div>
           <div class="modal-subtitle">500 aktivitas terakhir tersimpan otomatis</div>
         </div>
-        <button class="modal-close-btn" onclick="skTutupModal('auditModal')" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skTutupModal('auditModal')" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <div id="auditLogList" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;font-size:0.75rem;"></div>
+      <div id="auditLogList" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;font-size: var(--fs-sm);"></div>
     </div>
   </div>
 
@@ -3243,7 +3374,7 @@
           <div class="modal-title">Hasil Cek Duplikat</div>
           <div class="modal-subtitle">Transaksi dengan nominal, jenis &amp; sumber sama (rentang 1 jam)</div>
         </div>
-        <button class="modal-close-btn" onclick="skCloseDupModal()" aria-label="Tutup">✕</button>
+        <button class="modal-close-btn" onclick="skCloseDupModal()" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="dupList" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;"></div>
     </div>
@@ -3301,6 +3432,8 @@
     let _riwayatStatus = 'all';
     let _riwayatSearch = '';
     let _riwayatRekening = ''; // v1.4.0: filter rekening utk kartu Kas Tunai
+    const RIWAYAT_PAGE_SIZE = 50; // v1.4.x: tampilkan 50 transaksi per halaman
+    let _riwayatShown = RIWAYAT_PAGE_SIZE;
     let _currentDetailId = null;
     let _waPendingMsg = '';
     let _cfmCallback = null;
@@ -3643,7 +3776,11 @@
       document.getElementById('cntBelumCair').textContent = `${b.cntBelum} transaksi`;
 
       document.getElementById('valSudahCair').textContent = skFormatRupiah(b.totalCair);
-      document.getElementById('cntSudahCair').textContent = `${b.cntCair} transaksi`;
+      // v1.4.x: pecah bank vs cash di sub-label agar tidak salah hitung saat setoran
+      const _cCairKas = b.cntCairKas || 0;
+      document.getElementById('cntSudahCair').textContent = _cCairKas > 0
+        ? `${b.cntCair} trx (Bank ${b.cntCair - _cCairKas} · Cash ${_cCairKas})`
+        : `${b.cntCair} transaksi`;
 
       document.getElementById('valSudahSetor').textContent = skFormatRupiah(b.totalSetor);
       document.getElementById('cntSudahSetor').textContent = `${b.cntSetor} transaksi`;
@@ -3661,7 +3798,9 @@
 
       // Hero chips
       document.getElementById('heroTrendText').textContent = `${skFormatRupiah(b.masukBulanIni)} bulan ini`;
-      document.getElementById('heroCairCountLabel').textContent = `Siap Disetor · ${b.cntCair} transaksi`;
+      document.getElementById('heroCairCountLabel').textContent = (b.cntCairKas || 0) > 0
+        ? `Siap Disetor · ${b.cntCair - b.cntCairKas} bank · ${b.cntCairKas} cash`
+        : `Siap Disetor · ${b.cntCair} transaksi`;
 
       // Banners
       skRenderBanners(b);
@@ -3791,8 +3930,10 @@
     // =========================================================================
     // 5. RIWAYAT DENGAN FILTER PERIOD, STATUS & SEARCH
     // =========================================================================
-    function skRenderRiwayat() {
+    function skRenderRiwayat(isLoadMore) {
       let data = skLoadData().filter(r => !r.deleted);
+      // v1.4.x: reset ke halaman 1, kecuali pemanggilan "Muat Lebih Banyak"
+      if (!isLoadMore) _riwayatShown = RIWAYAT_PAGE_SIZE;
 
       // Filter Kepemilikan (Kopontren / Pribadi / Semua)
       if (_currentHeroType === 'kopontren') data = data.filter(r => r.isKopontren);
@@ -3860,9 +4001,20 @@
               : '<button class="btn btn-primary empty-action" onclick="skBukaFormMasuk()">+ Catat Transaksi Pertama</button>'}
           </div>`;
       } else {
-        listEl.innerHTML = data.map(t => skCreateTrxCardHTML(t)).join('');
+        // v1.4.x: batasi render per halaman agar HP tidak lag saat transaksi ribuan
+        const shown = data.slice(0, _riwayatShown);
+        let html = shown.map(t => skCreateTrxCardHTML(t)).join('');
+        if (shown.length < data.length) {
+          html += `<button type="button" class="btn btn-secondary" style="width:100%;margin-top:12px;" onclick="skMuatLebihBanyakRiwayat()">Muat Lebih Banyak (${data.length - shown.length} transaksi tersisa)</button>`;
+        }
+        listEl.innerHTML = html;
       }
       skRenderHomeBudget();
+    }
+
+    function skMuatLebihBanyakRiwayat() {
+      _riwayatShown += RIWAYAT_PAGE_SIZE;
+      skRenderRiwayat(true);
     }
 
     function skBersihkanFilterRiwayat() {
@@ -3891,6 +4043,8 @@
       skResetForm('masuk');
       document.getElementById('formModalTitle').textContent = 'Catat Dana Masuk';
       document.getElementById('formSumberLabel').textContent = 'Sumber Dana (Dari Siapa)';
+  document.querySelector('label[for="formRekening"]').textContent = 'Masuk ke Rekening';
+  document.getElementById('formSumberTujuan').placeholder = 'Contoh: Pembeli madu (Bu Fatimah)';
       skPopulateCategorySelect('masuk');
       skPopulateRekeningSelect();
       document.getElementById('formModal').classList.add('show');
@@ -3903,6 +4057,8 @@
       skResetForm('keluar');
       document.getElementById('formModalTitle').textContent = 'Catat Dana Keluar';
       document.getElementById('formSumberLabel').textContent = 'Tujuan Pembayaran (Kepada Siapa)';
+  document.querySelector('label[for="formRekening"]').textContent = 'Keluar dari Rekening';
+  document.getElementById('formSumberTujuan').placeholder = 'Contoh: Toko grosir (Pak Hasan)';
       skPopulateCategorySelect('keluar');
       skPopulateRekeningSelect();
       document.getElementById('formModal').classList.add('show');
@@ -4194,10 +4350,10 @@
       }
 
       document.getElementById('detailStatusBadgeRow').innerHTML = `
-        <span class="status-tag" style="background:${statusBadgeColor};color:${statusTextColor};font-size:0.75rem;padding:3px 10px;">
+        <span class="status-tag" style="background:${statusBadgeColor};color:${statusTextColor};font-size: var(--fs-sm);padding:3px 10px;">
           ${statusBadgeLabel}
         </span>
-        ${!hashValid ? '<span style="background:var(--danger-bg);color:var(--danger-text);font-size:0.7rem;padding:2px 8px;border-radius:4px;font-weight:800;margin-left:6px;">DATA RUSAK / DIUBAH SECARA ILEGAL</span>' : ''}`;
+        ${!hashValid ? '<span style="background:var(--danger-bg);color:var(--danger-text);font-size: var(--fs-sm);padding:2px 8px;border-radius:4px;font-weight:800;margin-left:6px;">DATA RUSAK / DIUBAH SECARA ILEGAL</span>' : ''}`;
 
       const fieldsEl = document.getElementById('detailFields');
       fieldsEl.innerHTML = `
@@ -4249,12 +4405,12 @@
       const actionBox = document.getElementById('detailStatusActionBox');
       if (skIsReadOnly()) {
         actionBox.innerHTML = `
-          <div style="text-align:center;padding:10px;font-size:0.75rem;color:var(--text-muted);background:var(--surface-alt);border-radius:var(--r-md);font-weight:700;">
+          <div style="text-align:center;padding:10px;font-size: var(--fs-sm);color:var(--text-muted);background:var(--surface-alt);border-radius:var(--r-md);font-weight:700;">
             Mode Audit Aktif — transaksi hanya dapat dilihat, semua tombol aksi disembunyikan.
           </div>`;
       } else if (!skRoleCan('edit')) {
         actionBox.innerHTML = `
-          <div style="text-align:center;padding:10px;font-size:0.75rem;color:var(--text-muted);background:var(--surface-alt);border-radius:var(--r-md);font-weight:700;">
+          <div style="text-align:center;padding:10px;font-size: var(--fs-sm);color:var(--text-muted);background:var(--surface-alt);border-radius:var(--r-md);font-weight:700;">
             Role ${skRoleLabel(skCurrentRole())} — tombol aksi status (cairkan/setorkan) hanya tersedia untuk Admin.
           </div>`;
       } else if (t.status === 'belum_cair') {
@@ -4269,7 +4425,7 @@
           </button>`;
       } else {
         actionBox.innerHTML = `
-          <div style="text-align:center;padding:8px;font-size:0.75rem;color:var(--status-setor-text);font-weight:700;">
+          <div style="text-align:center;padding:8px;font-size: var(--fs-sm);color:var(--status-setor-text);font-weight:700;">
             ✓ Transaksi ini telah diserahkan &amp; aman di admin Kopontren.
           </div>`;
       }
@@ -4996,7 +5152,7 @@
         .sort((a, b) => (Math.abs(b.net) - Math.abs(a.net)) || a.k.localeCompare(b.k));
 
       if (!rows.length) {
-        listEl.innerHTML = '<div style="text-align:center;padding:16px 0 8px;font-size:0.78rem;color:var(--text-muted);">Tidak ada transaksi pada periode ini.</div>'
+        listEl.innerHTML = '<div style="text-align:center;padding:16px 0 8px;font-size: var(--fs-sm);color:var(--text-muted);">Tidak ada transaksi pada periode ini.</div>'
           + '<div style="text-align:center;padding:0 0 10px;"><button class="btn btn-secondary" style="width:100%;" onclick="skSetLaporanKategoriPeriod(\'semua\')">Lihat Semua Catatan</button></div>';
         detailEl.innerHTML = '';
         _lkOpenCat = null;
@@ -5012,14 +5168,14 @@
         return `<div onclick="skLaporanKategoriDetail('${enc(r.k)}')"
             style="display:flex;align-items:center;gap:8px;background:var(--surface-alt);border:1.5px solid ${open ? 'var(--primary)' : 'var(--border)'};border-radius:var(--r-md);padding:9px 11px;cursor:pointer;">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:0.8rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skEscHtml(r.k)}</div>
-            <div style="font-size:0.68rem;color:var(--text-muted);">${r.count} transaksi · masuk ${skFormatRupiah(r.masuk)} · keluar ${skFormatRupiah(r.keluar)}</div>
+            <div style="font-size: var(--fs-md);font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skEscHtml(r.k)}</div>
+            <div style="font-size: var(--fs-xs);color:var(--text-muted);">${r.count} transaksi · masuk ${skFormatRupiah(r.masuk)} · keluar ${skFormatRupiah(r.keluar)}</div>
           </div>
           <div style="text-align:right;flex:none;">
-            <div style="font-size:0.8rem;font-weight:800;color:${col};">${sign} ${skFormatRupiah(Math.abs(r.net))}</div>
-            <div style="font-size:0.6rem;color:var(--text-muted);">netto</div>
+            <div style="font-size: var(--fs-md);font-weight:800;color:${col};">${sign} ${skFormatRupiah(Math.abs(r.net))}</div>
+            <div style="font-size: var(--fs-xs);color:var(--text-muted);">netto</div>
           </div>
-          <span style="color:var(--text-muted);font-size:0.65rem;flex:none;">${open ? '▲' : '▼'}</span>
+          <span style="color:var(--text-muted);font-size: var(--fs-xs);flex:none;">${open ? '▲' : '▼'}</span>
         </div>`;
       }).join('');
 
@@ -5031,15 +5187,15 @@
         if (!items.length) { detailEl.innerHTML = ''; return; }
         detailEl.innerHTML = `
           <div style="margin-top:10px;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;">
-            <div style="padding:8px 11px;background:var(--surface-alt);font-size:0.75rem;font-weight:800;color:var(--primary-dark);">
+            <div style="padding:8px 11px;background:var(--surface-alt);font-size: var(--fs-sm);font-weight:800;color:var(--primary-dark);">
               Detail "${skEscHtml(_lkOpenCat)}" — ${items.length} transaksi
             </div>
             <div style="max-height:220px;overflow:auto;">
               ${items.slice(0, 200).map(r => `
-                <div style="display:flex;justify-content:space-between;gap:8px;padding:7px 11px;border-top:1px solid var(--border);font-size:0.74rem;">
+                <div style="display:flex;justify-content:space-between;gap:8px;padding:7px 11px;border-top:1px solid var(--border);font-size: var(--fs-sm);">
                   <div style="min-width:0;">
                     <div style="font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skEscHtml(r.sumberTujuan || '-')}</div>
-                    <div style="color:var(--text-muted);font-size:0.68rem;">${skFormatTanggalJam(r.tanggal, r.jam)}${r.keterangan ? ' · ' + skEscHtml(r.keterangan) : ''}</div>
+                    <div style="color:var(--text-muted);font-size: var(--fs-xs);">${skFormatTanggalJam(r.tanggal, r.jam)}${r.keterangan ? ' · ' + skEscHtml(r.keterangan) : ''}</div>
                   </div>
                   <span style="font-weight:700;color:${r.jenis === 'masuk' ? 'var(--success)' : 'var(--danger)'};flex:none;">${r.jenis === 'masuk' ? '+' : '−'} ${skFormatRupiah(r.jumlah)}</span>
                 </div>`).join('')}
@@ -5227,13 +5383,13 @@
           const total = slices.reduce((s, x) => s + x.v, 0);
           legend.innerHTML = total
             ? slices.map((s, i) => `
-              <div style="display:flex;align-items:center;gap:6px;font-size:0.72rem;">
+              <div style="display:flex;align-items:center;gap:6px;font-size: var(--fs-sm);">
                 <span style="width:9px;height:9px;border-radius:3px;background:${skPieColor(i)};flex:none;"></span>
                 <span style="flex:1;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${skEscHtml(s.k)}</span>
                 <span style="color:var(--text-muted);font-weight:700;">${Math.round(s.v / total * 100)}%</span>
                 <span style="color:var(--text);font-weight:700;min-width:72px;text-align:right;">${skFormatRupiah(s.v)}</span>
               </div>`).join('')
-            : '<div style="font-size:0.74rem;color:var(--text-muted);">Belum ada pengeluaran bulan ini.</div>';
+            : '<div style="font-size: var(--fs-sm);color:var(--text-muted);">Belum ada pengeluaran bulan ini.</div>';
         }
       } catch (e) { /* grafik tidak boleh merusak render utama */ }
     }
@@ -5305,7 +5461,7 @@
       skBusyButton(btn, true, `Mengirim ${data.length} transaksi...`);
       if (resultEl) {
         resultEl.style.display = 'block';
-        resultEl.innerHTML = '<div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">⏳ Mengirim semua data transaksi ke Google Sheets...</div>';
+        resultEl.innerHTML = '<div style="font-size: var(--fs-sm);color:var(--text-muted);font-weight:700;">⏳ Mengirim semua data transaksi ke Google Sheets...</div>';
       }
       const c = skGetSyncConfig();
       let ok = false;
@@ -5346,10 +5502,10 @@
       if (resultEl) {
         if (ok) {
           resultEl.innerHTML =
-            `<div style="font-size:0.75rem;color:var(--success);font-weight:800;">✅ ${data.length} transaksi berhasil terkirim ke Google Sheets</div>` +
+            `<div style="font-size: var(--fs-sm);color:var(--success);font-weight:800;">✅ ${data.length} transaksi berhasil terkirim ke Google Sheets</div>` +
             (sheetLink
-              ? `<a href="${skEscHtml(sheetLink)}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--primary);font-weight:700;">📄 Buka Spreadsheet →</a>`
-              : '<div style="font-size:0.7rem;color:var(--text-muted);">Buka spreadsheet Anda untuk melihat data terbaru.</div>');
+              ? `<a href="${skEscHtml(sheetLink)}" target="_blank" rel="noopener" style="font-size: var(--fs-sm);color:var(--primary);font-weight:700;">📄 Buka Spreadsheet →</a>`
+              : '<div style="font-size: var(--fs-sm);color:var(--text-muted);">Buka spreadsheet Anda untuk melihat data terbaru.</div>');
         } else {
           resultEl.style.display = 'none';
         }
@@ -5503,13 +5659,13 @@
       if (selisih === 0 && bankNominal > 0) {
         resCard.className = 'rekon-diff-card match';
         resCard.innerHTML = `
-          <strong style="display:block;font-size:0.95rem;">✓ Saldo Cocok Sempurna!</strong>
+          <strong style="display:block;font-size: var(--fs-md);">✓ Saldo Cocok Sempurna!</strong>
           <small>Saldo m-Banking dan aplikasi sama-sama ${skFormatRupiah(bankNominal)}</small>`;
       } else {
         resCard.className = 'rekon-diff-card diff';
         resCard.innerHTML = `
-          <strong style="display:block;font-size:0.95rem;">⚠️ Perlu Dicek (Ada Selisih)</strong>
-          <div style="font-size:0.8rem;margin:6px 0;">
+          <strong style="display:block;font-size: var(--fs-md);">⚠️ Perlu Dicek (Ada Selisih)</strong>
+          <div style="font-size: var(--fs-md);margin:6px 0;">
             Saldo Aplikasi: <strong>${skFormatRupiah(appNominal)}</strong><br>
             Saldo m-Banking: <strong>${skFormatRupiah(bankNominal)}</strong>
           </div>
@@ -5561,7 +5717,7 @@
       let logs = [];
       try { logs = JSON.parse(localStorage.getItem(REKON_LOG_KEY) || '[]'); } catch (e) {}
       if (!logs.length) {
-        container.innerHTML = '<div style="font-size:0.7rem;color:var(--text-muted);padding:8px 0;">Belum ada riwayat cek rekonsiliasi.</div>';
+        container.innerHTML = '<div style="font-size: var(--fs-sm);color:var(--text-muted);padding:8px 0;">Belum ada riwayat cek rekonsiliasi.</div>';
         return;
       }
       container.innerHTML = logs.slice(0, 10).map(l => {
@@ -5570,10 +5726,10 @@
         return `
           <div style="background:var(--surface-alt);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">
             <div style="display:flex;justify-content:space-between;gap:8px;">
-              <strong style="font-size:0.74rem;">${skEscHtml(l.rekening || 'Semua Rekening')}</strong>
+              <strong style="font-size: var(--fs-sm);">${skEscHtml(l.rekening || 'Semua Rekening')}</strong>
               <small style="color:var(--text-muted);">${new Date(l.ts).toLocaleString('id-ID')}</small>
             </div>
-            <div style="font-size:0.7rem;color:var(--text-soft);margin-top:2px;">
+            <div style="font-size: var(--fs-sm);color:var(--text-soft);margin-top:2px;">
               Bank: ${skFormatRupiah(l.saldoBank || 0)}${hasSelisih ? ` · Selisih: <strong style="color:${warna}">${l.selisih > 0 ? '+' : ''}${skFormatRupiah(l.selisih)}</strong>` : ''}
             </div>
           </div>`;
@@ -5699,7 +5855,7 @@
       const state = document.getElementById('auditModeState');
       if (desc) desc.textContent = ro
         ? 'AKTIF — semua tombol edit/hapus disembunyikan'
-        : 'NONAKTIF — klik untuk mengaktifkan (PIN 1234)';
+        : 'NONAKTIF — ketuk untuk mengaktifkan (perlu PIN audit)';
       if (state) state.textContent = ro ? '●' : '○';
     }
 
@@ -5732,16 +5888,16 @@
 
       const container = document.getElementById('dupList');
       if (!pairs.length) {
-        container.innerHTML = '<div style="text-align:center;padding:18px 10px;font-size:0.8rem;color:var(--primary);font-weight:800;">✓ Tidak ditemukan transaksi duplikat.</div>';
+        container.innerHTML = '<div style="text-align:center;padding:18px 10px;font-size: var(--fs-md);color:var(--primary);font-weight:800;">✓ Tidak ditemukan transaksi duplikat.</div>';
       } else {
         container.innerHTML = pairs.map((p, pi) => `
           <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:10px;">
-            <strong style="font-size:0.78rem;color:var(--danger);">Duplikat #${pi + 1}</strong>
-            <div style="font-size:0.72rem;color:var(--text-soft);margin:4px 0 8px;">
+            <strong style="font-size: var(--fs-sm);color:var(--danger);">Duplikat #${pi + 1}</strong>
+            <div style="font-size: var(--fs-sm);color:var(--text-soft);margin:4px 0 8px;">
               ${skFormatRupiah(p[0].jumlah)} · ${skEscHtml(p[0].jenis)} · ${skEscHtml(p[0].sumberTujuan || '-')} · ${skFormatTanggalJam(p[0].tanggal, p[0].jam)}
             </div>
             ${skIsReadOnly()
-              ? '<div style="font-size:0.7rem;color:var(--text-muted);font-weight:700;">Mode audit aktif — penghapusan dinonaktifkan.</div>'
+              ? '<div style="font-size: var(--fs-sm);color:var(--text-muted);font-weight:700;">Mode audit aktif — penghapusan dinonaktifkan.</div>'
               : [
                 { rec: p[0], label: 'Hapus yang pertama (' + p[0].id + ')' },
                 { rec: p[1], label: 'Hapus yang kedua (' + p[1].id + ')' }
@@ -6199,7 +6355,7 @@
       const cats = skGetCategories();
       const container = document.getElementById('kategoriListContainer');
       let html = '';
-      html += '<strong style="font-size:0.75rem;color:var(--primary);margin-top:4px;">Pemasukan:</strong>';
+      html += '<strong style="font-size: var(--fs-sm);color:var(--primary);margin-top:4px;">Pemasukan:</strong>';
       cats.masuk.forEach((c, i) => {
         html += `
           <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-alt);padding:8px 12px;border-radius:6px;">
@@ -6207,7 +6363,7 @@
             ${(i >= DEFAULT_CATS_MASUK.length && !INTERNAL_CATS.includes(c)) ? `<button class="banner-btn" onclick="skHapusKategori('masuk', ${i})">Hapus</button>` : '<small style="color:var(--text-soft);">Bawaan</small>'}
           </div>`;
       });
-      html += '<strong style="font-size:0.75rem;color:var(--warning);margin-top:10px;">Pengeluaran:</strong>';
+      html += '<strong style="font-size: var(--fs-sm);color:var(--warning);margin-top:10px;">Pengeluaran:</strong>';
       cats.keluar.forEach((c, i) => {
         html += `
           <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-alt);padding:8px 12px;border-radius:6px;">
@@ -6304,7 +6460,7 @@
               <strong>${skEscHtml(l.action.toUpperCase())} · ${skEscHtml(l.trxId)}</strong>
               <small style="color:var(--text-muted);">${new Date(l.ts).toLocaleTimeString('id-ID')}</small>
             </div>
-            <div style="font-size:0.68rem;color:var(--text-muted);">Perangkat: ${skEscHtml(l.device || '-')}</div>
+            <div style="font-size: var(--fs-xs);color:var(--text-muted);">Perangkat: ${skEscHtml(l.device || '-')}</div>
           </div>
         `).join('');
       }
@@ -6608,7 +6764,8 @@
     }
 
     function skApplySavedTheme() {
-      const saved = localStorage.getItem(THEME_KEY) || 'light';
+      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const saved = localStorage.getItem(THEME_KEY) || (systemDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', saved);
     }
 
@@ -7056,10 +7213,10 @@
           const t = new Date(en.ts || Date.now());
           const waktu = t.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ', ' + t.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           return `<div style="display:flex;gap:8px;align-items:flex-start;background:var(--surface-alt);border-radius:var(--r-md);padding:8px 10px;">
-            <span style="font-size:0.8rem;margin-top:1px;">${en.ok ? '✅' : '⚠️'}</span>
+            <span style="font-size: var(--fs-md);margin-top:1px;">${en.ok ? '✅' : '⚠️'}</span>
             <div style="flex:1;min-width:0;">
-              <div style="font-size:0.78rem;color:var(--text);">${skEscHtml(en.msg || '')}</div>
-              <div style="font-size:0.68rem;color:var(--text-muted);">${waktu} · ${skEscHtml(en.op || '')}</div>
+              <div style="font-size: var(--fs-sm);color:var(--text);">${skEscHtml(en.msg || '')}</div>
+              <div style="font-size: var(--fs-xs);color:var(--text-muted);">${waktu} · ${skEscHtml(en.op || '')}</div>
             </div>
           </div>`;
         }).join('');
@@ -7247,16 +7404,16 @@
         { jenis: 'keluar', judul: 'Pengeluaran', names: cats.keluar.filter(c => c !== 'Transfer Keluar') }
       ];
       el.innerHTML = groups.map(g => `
-        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-top:${g.jenis === 'masuk' ? '0' : '8px'};">${g.judul}</div>
+        <div style="font-size: var(--fs-sm);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-top:${g.jenis === 'masuk' ? '0' : '8px'};">${g.judul}</div>
         ${g.names.map(c => {
           const val = budget[c] ? skFormatRupiahInput(budget[c]) : '';
           const spent = skBudgetSpent(c, g.jenis);
           const pct = budget[c] ? Math.min(100, Math.round(spent / budget[c] * 100)) : 0;
           const color = !budget[c] ? 'var(--text-muted)' : (pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warning)' : 'var(--primary)');
           return `<div style="display:flex;flex-direction:column;gap:4px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size: var(--fs-md);">
               <span style="color:var(--text);">${skEscHtml(c)}</span>
-              ${budget[c] ? `<span style="font-size:0.72rem;font-weight:600;color:${color};">${skFormatRupiah(spent)} / ${skFormatRupiah(budget[c])}</span>` : '<span style="font-size:0.72rem;color:var(--text-muted);">Tanpa batas</span>'}
+              ${budget[c] ? `<span style="font-size: var(--fs-sm);font-weight:600;color:${color};">${skFormatRupiah(spent)} / ${skFormatRupiah(budget[c])}</span>` : '<span style="font-size: var(--fs-sm);color:var(--text-muted);">Tanpa batas</span>'}
             </div>
             <input type="text" class="form-control sk-budget-input" data-cat="${skEscHtml(c)}" data-jenis="${g.jenis}" inputmode="numeric" placeholder="Kosongkan = tanpa batas" value="${val}" oninput="skHandleRupiahInput(this)">
             <div style="height:4px;border-radius:99px;background:var(--surface-alt);overflow:hidden;">
@@ -7303,7 +7460,7 @@
           const pct = Math.min(100, Math.round(spent / budget[c] * 100));
           const color = pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warning)' : 'var(--primary)';
           return `<div style="display:flex;flex-direction:column;gap:3px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size: var(--fs-sm);">
               <span style="color:var(--text);">${skEscHtml(c)}</span>
               <span style="font-weight:600;color:${pct >= 80 ? color : 'var(--text-muted)'};">${skFormatRupiah(spent)} / ${skFormatRupiah(budget[c])}</span>
             </div>
@@ -7313,8 +7470,8 @@
           </div>`;
         }).join('');
         const over = cats.filter(c => spentOf[c] >= budget[c]).length;
-        const extra = cats.length > 5 ? `<div style="font-size:0.7rem;color:var(--text-muted);">+ ${cats.length - 5} kategori lainnya…</div>` : '';
-        const warning = over ? `<div style="font-size:0.7rem;font-weight:600;color:var(--danger);margin-top:4px;">⚠ ${over} kategori sudah mencapai / melampaui anggaran</div>` : '';
+        const extra = cats.length > 5 ? `<div style="font-size: var(--fs-sm);color:var(--text-muted);">+ ${cats.length - 5} kategori lainnya…</div>` : '';
+        const warning = over ? `<div style="font-size: var(--fs-sm);font-weight:600;color:var(--danger);margin-top:4px;">⚠ ${over} kategori sudah mencapai / melampaui anggaran</div>` : '';
         document.getElementById('homeBudgetBody').innerHTML = shown + extra + warning;
       } catch (e) { /* jangan ganggu render utama */ }
     }
@@ -7350,16 +7507,16 @@
       const genIni = Array.isArray(gen[bulanIni]) ? gen[bulanIni] : [];
       const labelBulan = new Date(now.getFullYear(), now.getMonth(), 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
       if (!list.length) {
-        el.innerHTML = '<div style="text-align:center;padding:16px 0;font-size:0.8rem;color:var(--text-muted);line-height:1.6;">Belum ada tagihan berulang.<br>Isi nama, nominal, dan tanggal jatuh tempo di atas.</div>';
+        el.innerHTML = '<div style="text-align:center;padding:16px 0;font-size: var(--fs-md);color:var(--text-muted);line-height:1.6;">Belum ada tagihan berulang.<br>Isi nama, nominal, dan tanggal jatuh tempo di atas.</div>';
       } else {
         el.innerHTML = list.map(item => {
           const dibuat = genIni.includes(item.id);
           return `<div style="display:flex;align-items:center;gap:8px;background:var(--surface-alt);border-radius:var(--r-md);padding:8px 10px;">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:0.8rem;font-weight:600;color:var(--text);">${skEscHtml(item.nama)} <span style="color:var(--text-muted);font-weight:400;font-size:0.72rem;">· ${skFormatRupiah(item.jumlah)} · tanggal ${item.hari}</span></div>
-              <div style="font-size:0.7rem;color:${dibuat ? 'var(--success)' : 'var(--text-muted)'};">${dibuat ? '✓ sudah tercatat bulan ini' : 'Jatuh tempo ' + labelBulan} · via ${skEscHtml(item.rekening || '-')}</div>
+              <div style="font-size: var(--fs-md);font-weight:600;color:var(--text);">${skEscHtml(item.nama)} <span style="color:var(--text-muted);font-weight:400;font-size: var(--fs-sm);">· ${skFormatRupiah(item.jumlah)} · tanggal ${item.hari}</span></div>
+              <div style="font-size: var(--fs-sm);color:${dibuat ? 'var(--success)' : 'var(--text-muted)'};">${dibuat ? '✓ sudah tercatat bulan ini' : 'Jatuh tempo ' + labelBulan} · via ${skEscHtml(item.rekening || '-')}</div>
             </div>
-            <button class="btn" style="background:var(--danger-bg);color:var(--danger-text);flex:none;padding:8px 10px;font-size:0.7rem;" onclick="skHapusTagihanBerulang('${item.id}')">Hapus</button>
+            <button class="btn" style="background:var(--danger-bg);color:var(--danger-text);flex:none;padding:8px 10px;font-size: var(--fs-sm);" onclick="skHapusTagihanBerulang('${item.id}')">Hapus</button>
           </div>`;
         }).join('');
       }
@@ -7588,18 +7745,18 @@
         const bisaHapus = !aktif && (jumlahAdmin > 1 || x.role !== 'admin');
         return `<div style="display:flex;align-items:center;gap:8px;background:var(--surface-alt);border-radius:var(--r-md);padding:8px 10px;">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:0.8rem;font-weight:700;color:var(--text);">${skEscHtml(x.nama)} ${aktif ? '<span style="font-size:0.62rem;background:var(--primary-light);color:var(--primary-dark);padding:2px 7px;border-radius:99px;font-weight:800;margin-left:4px;">Anda</span>' : ''}</div>
-            <div style="font-size:0.7rem;font-weight:700;color:${warna};">${skRoleLabel(x.role)} — ${x.role === 'admin' ? 'akses penuh' : (x.role === 'bendahara' ? 'hanya mencatat transaksi' : 'lihat saja (read-only)')}</div>
+            <div style="font-size: var(--fs-md);font-weight:700;color:var(--text);">${skEscHtml(x.nama)} ${aktif ? '<span style="font-size: var(--fs-xs);background:var(--primary-light);color:var(--primary-dark);padding:2px 7px;border-radius:99px;font-weight:800;margin-left:4px;">Anda</span>' : ''}</div>
+            <div style="font-size: var(--fs-sm);font-weight:700;color:${warna};">${skRoleLabel(x.role)} — ${x.role === 'admin' ? 'akses penuh' : (x.role === 'bendahara' ? 'hanya mencatat transaksi' : 'lihat saja (read-only)')}</div>
           </div>
-          ${bisaHapus ? `<button class="btn" style="background:var(--danger-bg);color:var(--danger-text);flex:none;padding:8px 10px;font-size:0.7rem;min-width:0;" onclick="skHapusPengguna('${x.id}')">Hapus</button>` : ''}
+          ${bisaHapus ? `<button class="btn" style="background:var(--danger-bg);color:var(--danger-text);flex:none;padding:8px 10px;font-size: var(--fs-sm);min-width:0;" onclick="skHapusPengguna('${x.id}')">Hapus</button>` : ''}
         </div>`;
       }).join('');
       const legacyNote = localStorage.getItem(PIN_HASH_KEY)
-        ? '<div style="font-size:0.7rem;color:var(--text-muted);margin-top:8px;">Info: PIN global lama (jika masih ada) tetap dapat digunakan sebagai akses Admin "Pemilik".</div>'
+        ? '<div style="font-size: var(--fs-sm);color:var(--text-muted);margin-top:8px;">Info: PIN global lama (jika masih ada) tetap dapat digunakan sebagai akses Admin "Pemilik".</div>'
         : '';
       el.innerHTML = (list.length
         ? rows
-        : '<div style="font-size:0.78rem;color:var(--text-muted);padding:8px 0;">Belum ada pengguna terdaftar. Tambahkan di bawah — setelah itu, saat aplikasi terkunci, masuk dapat dilakukan dengan PIN masing-masing pengguna.</div>') + legacyNote;
+        : '<div style="font-size: var(--fs-sm);color:var(--text-muted);padding:8px 0;">Belum ada pengguna terdaftar. Tambahkan di bawah — setelah itu, saat aplikasi terkunci, masuk dapat dilakukan dengan PIN masing-masing pengguna.</div>') + legacyNote;
     }
 
     async function skTambahPengguna() {
@@ -7723,7 +7880,7 @@
         doneCountEl.textContent = doneCount + ' catatan selesai';
       }
       if (!active.length && !doneCount) {
-        el.innerHTML = '<div style="text-align:center;padding:8px;font-size:0.7rem;color:var(--text-muted);">Belum ada catatan cepat. Klik "+ Tambah" untuk membuat reminder.</div>';
+        el.innerHTML = '<div style="text-align:center;padding:8px;font-size: var(--fs-sm);color:var(--text-muted);">Belum ada catatan cepat. Klik "+ Tambah" untuk membuat reminder.</div>';
         return;
       }
       el.innerHTML = active.map(n =>
@@ -7816,7 +7973,7 @@
     function skBukaPencarianGlobal() {
       document.getElementById('globalSearchInput').value = '';
       document.getElementById('globalSearchResults').innerHTML =
-        '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.78rem;">Ketik untuk mencari transaksi, kategori, atau fitur...</div>';
+        '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size: var(--fs-sm);">Ketik untuk mencari transaksi, kategori, atau fitur...</div>';
       document.getElementById('globalSearchModal').classList.add('show');
       setTimeout(() => document.getElementById('globalSearchInput').focus(), 300);
     }
@@ -7825,7 +7982,7 @@
       const q = (query || '').trim().toLowerCase();
       const results = document.getElementById('globalSearchResults');
       if (!q) {
-        results.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.78rem;">Ketik untuk mencari transaksi, kategori, atau fitur...</div>';
+        results.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size: var(--fs-sm);">Ketik untuk mencari transaksi, kategori, atau fitur...</div>';
         return;
       }
 
@@ -7900,7 +8057,7 @@
       }
 
       if (!html) {
-        html = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.78rem;">Tidak ada hasil untuk "' + skEscHtml(q) + '"</div>';
+        html = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size: var(--fs-sm);">Tidak ada hasil untuk "' + skEscHtml(q) + '"</div>';
       }
       results.innerHTML = html;
     }
@@ -7999,15 +8156,15 @@
       const html =
         '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Label ' + t.id + '</title><style>' +
         'body{font-family:"Courier New",monospace;padding:16px;color:#111;width:320px;margin:0 auto;background:#fff;}' +
-        '.t1{text-align:center;font-weight:800;font-size:15px;letter-spacing:1px;}' +
-        '.t2{text-align:center;font-size:10px;margin-bottom:8px;}' +
+        '.t1{text-align:center;font-weight:800;font-size: var(--fs-md);letter-spacing:1px;}' +
+        '.t2{text-align:center;font-size: var(--fs-xs);margin-bottom:8px;}' +
         '.hr{border-top:1.5px dashed #666;margin:8px 0;}' +
-        'table{width:100%;border-collapse:collapse;font-size:11px;}' +
+        'table{width:100%;border-collapse:collapse;font-size: var(--fs-xs);}' +
         'td{padding:2px 0;vertical-align:top;}' +
         '.lbl{color:#555;width:46%;}' +
-        '.num{text-align:center;font-size:16px;font-weight:800;margin:6px 0;}' +
+        '.num{text-align:center;font-size: var(--fs-md);font-weight:800;margin:6px 0;}' +
         'img{max-width:100%;max-height:150px;object-fit:cover;margin-top:6px;}' +
-        '.foot{text-align:center;font-size:9px;margin-top:8px;color:#444;}' +
+        '.foot{text-align:center;font-size: var(--fs-xs);margin-top:8px;color:#444;}' +
         '@media print{body{padding:0;}}' +
         '</style></head><body>' +
         '<div class="t1">SEKAT KAS KOPONTREN</div>' +
@@ -8024,8 +8181,8 @@
         '</table>' +
         '<div class="num">' + (isMasuk ? '+' : '−') + ' ' + skFormatRupiah(t.jumlah) + '</div>' +
         muBaris +
-        '<div style="font-size:10px;">Terbilang: ' + skEscHtml(skTerbilang(t.jumlah)) + '</div>' +
-        (t.keterangan ? '<div class="hr"></div><div style="font-size:10px;">' + skEscHtml(t.keterangan) + '</div>' : '') +
+        '<div style="font-size: var(--fs-xs);">Terbilang: ' + skEscHtml(skTerbilang(t.jumlah)) + '</div>' +
+        (t.keterangan ? '<div class="hr"></div><div style="font-size: var(--fs-xs);">' + skEscHtml(t.keterangan) + '</div>' : '') +
         (imgs.length ? '<img src="' + imgs[0] + '" alt="Lampiran">' : '') +
         '<div class="hr"></div>' +
         '<div class="foot">Dicetak ' + new Date().toLocaleString('id-ID') + '<br>Dicetak dari aplikasi Sekat Kas Kopontren — Penjaga Amanah</div>' +
@@ -8141,8 +8298,8 @@
           const sisaSetelah = (limit - spent) - nominal;
           budgetHtml =
             '<div class="rekon-diff-card ' + (sisaSetelah >= 0 ? 'match' : 'diff') + '" style="margin-top:10px;">' +
-              '<strong style="display:block;font-size:0.9rem;">Dampak Anggaran "' + skEscHtml(kategori) + '"</strong>' +
-              '<div style="font-size:0.78rem;margin:6px 0;">' +
+              '<strong style="display:block;font-size: var(--fs-md);">Dampak Anggaran "' + skEscHtml(kategori) + '"</strong>' +
+              '<div style="font-size: var(--fs-sm);margin:6px 0;">' +
                 'Batas bulan ini: <strong>' + skFormatRupiah(limit) + '</strong><br>' +
                 'Sudah keluar: <strong>' + skFormatRupiah(spent) + '</strong><br>' +
                 'Sisa setelah simulasi: <strong>' + skFormatRupiah(Math.max(0, sisaSetelah)) + '</strong>' +
@@ -8156,8 +8313,8 @@
 
       resEl.innerHTML =
         '<div class="rekon-diff-card ' + (cukup ? 'match' : 'diff') + '" style="margin-top:12px;">' +
-          '<strong style="display:block;font-size:0.95rem;">' + (cukup ? '✓ Saldo Mencukupi' : '⚠️ Saldo Tidak Cukup') + '</strong>' +
-          '<div style="font-size:0.8rem;margin:6px 0;">' +
+          '<strong style="display:block;font-size: var(--fs-md);">' + (cukup ? '✓ Saldo Mencukupi' : '⚠️ Saldo Tidak Cukup') + '</strong>' +
+          '<div style="font-size: var(--fs-md);margin:6px 0;">' +
             'Saldo di rekening saat ini: <strong>' + skFormatRupiah(saldoSekarang) + '</strong><br>' +
             (jenis === 'masuk' ? 'Simulasi masuk' : 'Simulasi keluar') + ': <strong>' + skFormatRupiah(nominal) + '</strong><br>' +
             'Saldo setelah transaksi: <strong>' + skFormatRupiah(saldoSetelah) + '</strong>' +
@@ -8173,6 +8330,8 @@
       const mataUang = document.getElementById('formMataUang').value;
       const isAsing = mataUang !== 'IDR';
       document.getElementById('kursField').style.display = isAsing ? 'block' : 'none';
+  const moreOpts = document.getElementById('formMoreOpts');
+  if (moreOpts && isAsing) moreOpts.open = true;
       document.getElementById('formJumlahPrefix').textContent = isAsing ? mataUang : 'Rp';
       if (isAsing) {
         const saved = parseInt(localStorage.getItem(KURS_KEY_PREFIX + mataUang), 10);
@@ -8210,7 +8369,7 @@
       if (fi) fi.value = '';
       document.getElementById('mutasiRekap').style.display = 'none';
       document.getElementById('mutasiMatchList').innerHTML =
-        '<div style="font-size:0.72rem;color:var(--text-muted);text-align:center;padding:14px;">Import file mutasi bank untuk mulai. Transaksi "Menunggu Transfer" yang nominalnya cocok akan otomatis ditandai "Sudah Cair".</div>';
+        '<div style="font-size: var(--fs-sm);color:var(--text-muted);text-align:center;padding:14px;">Import file mutasi bank untuk mulai. Transaksi "Menunggu Transfer" yang nominalnya cocok akan otomatis ditandai "Sudah Cair".</div>';
       const ab = document.getElementById('mutasiApplyBtn');
       if (ab) { ab.style.display = 'none'; ab.textContent = 'Tandai sebagai Sudah Cair'; }
       document.getElementById('mutasiModal').classList.add('show');
@@ -8357,7 +8516,7 @@
         _mutasiMatches = [];
         if (!parsed || parsed.error) {
           rekap.style.display = 'block';
-          rekap.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size:0.85rem;">⚠️ Gagal Membaca File</strong><small>' + skEscHtml(parsed ? parsed.error : 'Format tidak dikenali') + '</small></div>';
+          rekap.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size: var(--fs-md);">⚠️ Gagal Membaca File</strong><small>' + skEscHtml(parsed ? parsed.error : 'Format tidak dikenali') + '</small></div>';
           listEl.innerHTML = '';
           applyBtn.style.display = 'none';
           return;
@@ -8367,27 +8526,27 @@
         rekap.style.display = 'block';
         rekap.innerHTML =
           '<div class="form-label" style="margin-bottom:6px;">Hasil Baca &amp; Pencocokan</div>' +
-          '<div style="font-size:0.75rem;color:var(--text-soft);margin-bottom:8px;">' +
+          '<div style="font-size: var(--fs-sm);color:var(--text-soft);margin-bottom:8px;">' +
             'Baris mutasi terdeteksi: <strong style="color:var(--text);">' + parsed.rows.length + '</strong> (dugaan masuk: ' + nMasuk + ', keluar: ' + (parsed.rows.length - nMasuk) + ')<br>' +
             'Transaksi "Menunggu Transfer" yang cocok: <strong style="color:var(--primary);">' + matches.length + '</strong>' +
           '</div>';
         if (!matches.length) {
-          listEl.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size:0.85rem;">Tidak Ada yang Cocok</strong><small>Tidak ada transaksi "Menunggu Transfer" dengan nominal yang sama. Pastikan nominal tercatat persis sama dengan mutasi bank.</small></div>';
+          listEl.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size: var(--fs-md);">Tidak Ada yang Cocok</strong><small>Tidak ada transaksi "Menunggu Transfer" dengan nominal yang sama. Pastikan nominal tercatat persis sama dengan mutasi bank.</small></div>';
           applyBtn.style.display = 'none';
           return;
         }
         listEl.innerHTML = matches.map(m =>
           '<div class="mutasi-match-row">' +
             '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
-              '<strong style="color:var(--primary);font-size:0.82rem;">' + skFormatRupiah(m.amt) + '</strong>' +
-              '<span style="font-size:0.66rem;color:var(--text-muted);">' +
+              '<strong style="color:var(--primary);font-size: var(--fs-md);">' + skFormatRupiah(m.amt) + '</strong>' +
+              '<span style="font-size: var(--fs-xs);color:var(--text-muted);">' +
                 (m.arah === 'masuk' ? '⇩ masuk rekening' : '⇧ keluar rekening') +
                 ' · ' + (m.ts ? new Date(m.ts).toLocaleDateString('id-ID') : 'tgl tidak terdeteksi') +
               '</span>' +
             '</div>' +
             '<div style="margin-top:3px;"><strong>Cocok dengan:</strong> ' + skEscHtml(m.trxLabel) +
               ' <span style="color:var(--text-muted);">(' + skEscHtml(m.rekening) + ' · ' + skEscHtml(m.trxId) + ')</span></div>' +
-            (m.desc ? '<div style="margin-top:2px;font-size:0.66rem;color:var(--text-muted);">Baris mutasi: ' + skEscHtml(m.desc) + '</div>' : '') +
+            (m.desc ? '<div style="margin-top:2px;font-size: var(--fs-xs);color:var(--text-muted);">Baris mutasi: ' + skEscHtml(m.desc) + '</div>' : '') +
           '</div>'
         ).join('');
         applyBtn.style.display = 'block';
@@ -8395,7 +8554,7 @@
       };
       reader.onerror = () => {
         rekap.style.display = 'block';
-        rekap.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size:0.85rem;">⚠️ Gagal Membaca File</strong><small>Coba export ulang file mutasi dari aplikasi bank.</small></div>';
+        rekap.innerHTML = '<div class="rekon-diff-card diff" style="margin:0;"><strong style="display:block;font-size: var(--fs-md);">⚠️ Gagal Membaca File</strong><small>Coba export ulang file mutasi dari aplikasi bank.</small></div>';
       };
       reader.readAsText(file);
     }
@@ -8659,6 +8818,32 @@
     window.addEventListener('popstate', skHandlePopState);
 
     window.addEventListener('DOMContentLoaded', skInit);
+
+  // v1.5 audit: banyak kartu (status, pengaturan, transaksi) memakai <div onclick>.
+  // Beri role/tabindex agar bisa dijangkau keyboard & pembaca layar, termasuk yang dirender ulang oleh JS.
+  function skA11yEnhance(root) {
+    (root || document).querySelectorAll('[onclick]:not(button):not(a):not(input):not(select):not(label):not([role]):not(.fab-backdrop):not(.modal)').forEach(function (el) {
+      el.setAttribute('role', 'button');
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role="button"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+  window.addEventListener('DOMContentLoaded', function () {
+    skA11yEnhance();
+    var app = document.getElementById('app');
+    if (!app || !window.MutationObserver) return;
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; skA11yEnhance(app); });
+    }).observe(app, { childList: true, subtree: true });
+  });
   </script>
 </body>
 </html>
