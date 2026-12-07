@@ -4898,7 +4898,9 @@
 
       // Mutasi harian — kronologis (tanggal awal → akhir)
       if (!items.length) {
-        msg += (scope === 'belum_lapor')
+        // v1.5.x: klaim "semua sudah lapor" hanya jika periode memang punya transaksi;
+        // periode kosong total tetap bilang "belum ada transaksi" (konsisten dgn hint in-app)
+        msg += (scope === 'belum_lapor' && filtered.length > 0)
           ? `- (Semua transaksi sudah dilaporkan ke kasir)\n\n`
           : `- (Belum ada transaksi)\n\n`;
       } else {
